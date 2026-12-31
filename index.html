@@ -1,0 +1,2821 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>迟晤</title>
+<style>
+  :root{
+    --bg:#0c0d12;
+    --phone:#0c0d12;
+    --screen:#f2f3f5;
+    --ink:#1a1b1f;
+    --sub:#8a8d98;
+    --line:#e4e6eb;
+    --me:#95ec69;      /* 微信绿 */
+    --them:#ffffff;
+    --accent:#3a6df0;
+    --amber:#f5c451;
+    --card:#ffffff;
+    --safe:64px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;height:100%;}
+  body{
+    background:radial-gradient(120% 120% at 50% 0%, #1a1c26 0%, #0c0d12 60%);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",
+      "Helvetica Neue",Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    min-height:100dvh;padding:18px;
+    overflow:hidden;
+  }
+  /* ===== 手机外壳 ===== */
+  #phone{
+    position:relative;width:390px;height:844px;max-height:94dvh;
+    background:#0a0b10;border-radius:46px;
+    box-shadow:0 0 0 12px #15161c, 0 0 0 14px #2a2c34,
+      0 30px 80px rgba(0,0,0,.6);
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  @media (max-width:430px){
+    #phone{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;
+      box-shadow:0 0 0 0 #15161c,0 0 0 0 #2a2c34;}
+  }
+  #notch{
+    position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:140px;height:26px;background:#0a0b10;border-radius:0 0 16px 16px;z-index:30;
+  }
+  #statusbar{
+    height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 26px;font-size:13px;font-weight:600;color:inherit;z-index:20;
+    background:transparent;
+  }
+  #statusbar.dark{color:#fff;}
+  #statusbar .icons{display:flex;gap:6px;align-items:center;}
+  #screen{
+    flex:1 1 auto;position:relative;overflow:hidden;background:var(--screen);
+    display:flex;flex-direction:column;
+  }
+  .view{position:absolute;inset:0;display:flex;flex-direction:column;
+    background:var(--screen);animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);
+    width:130px;height:5px;border-radius:3px;background:rgba(0,0,0,.32);z-index:25;}
+  .homebar.onlight{background:rgba(0,0,0,.28);}
+  .homebar.ondark{background:rgba(255,255,255,.55);}
+
+  /* ===== 通用顶栏 ===== */
+  .topbar{height:52px;flex:0 0 52px;display:flex;align-items:center;gap:8px;
+    padding:0 12px;background:rgba(247,248,250,.82);
+    backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+    border-bottom:1px solid rgba(0,0,0,.07);
+    font-size:17px;font-weight:600;position:relative;z-index:6;}
+  .topbar .back{font-size:14px;color:var(--accent);cursor:pointer;padding:7px 5px;
+    display:flex;align-items:center;gap:2px;white-space:nowrap;opacity:.92;transition:.15s;}
+  .topbar .back:active{opacity:.5;}
+  .topbar .title{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;letter-spacing:.3px;}
+  .topbar .act{font-size:14px;color:var(--accent);cursor:pointer;padding:7px;transition:.15s;}
+  .topbar .act:active{opacity:.5;}
+
+  .scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+
+  /* ===== 开场 · 翻开旧书页 ===== */
+  #intro{background:radial-gradient(130% 100% at 50% 32%,#332a20 0%,#1b1610 58%,#0c0907 100%);
+    color:#3a2c1e;align-items:center;justify-content:center;padding:0;perspective:1400px;}
+  #intro .bookwrap{width:100%;max-width:370px;padding:0 16px;}
+  #intro .bookpage{
+    position:relative;overflow:hidden;text-align:center;
+    background:
+      radial-gradient(ellipse at 14% 10%,rgba(160,128,74,.14),transparent 42%),
+      radial-gradient(ellipse at 88% 92%,rgba(126,92,48,.15),transparent 46%),
+      radial-gradient(circle at 72% 32%,rgba(140,110,60,.07),transparent 30%),
+      linear-gradient(120deg,#f1e6cd 0%,#e7d9ba 48%,#d9c8a3 100%);
+    border-radius:2px 10px 10px 2px;
+    padding:54px 30px 44px 42px;
+    box-shadow:
+      inset 0 0 46px rgba(120,88,46,.22),
+      inset 2px 0 0 rgba(255,250,235,.5),
+      inset 11px 0 18px -8px rgba(80,52,24,.38),
+      0 20px 46px rgba(0,0,0,.6);
+    transform-origin:left center;
+    animation:pageFlip 1.05s cubic-bezier(.22,.78,.24,1) both;}
+  @keyframes pageFlip{
+    0%{transform:rotateY(-90deg) translateX(-6px);opacity:.15;}
+    55%{opacity:1;}
+    100%{transform:rotateY(0);opacity:1;}}
+  #intro .bookpage::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:repeating-linear-gradient(0deg,rgba(120,90,50,.028) 0,rgba(120,90,50,.028) 1px,transparent 1px,transparent 3px);
+    mix-blend-mode:multiply;}
+  #intro .bookpage::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:1px;
+    background:linear-gradient(90deg,transparent,rgba(92,62,30,.3),transparent);}
+  #intro .ptop{font-size:11px;letter-spacing:4px;color:#8a7355;}
+  #intro .prule1{height:1px;background:rgba(110,80,44,.28);margin:14px 0 38px;}
+  #intro .pbooktitle{font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;
+    font-size:58px;font-weight:400;letter-spacing:12px;color:#3d2f21;margin:0 0 8px 12px;
+    text-shadow:0 1px 0 rgba(255,250,235,.6),0 2px 5px rgba(90,60,30,.2);}
+  #intro .pabbr{font-family:Georgia,serif;font-size:11px;letter-spacing:4px;color:#8a7355;
+    text-transform:uppercase;font-style:italic;}
+  #intro .pdivider{display:flex;align-items:center;gap:10px;margin:34px 0 26px;color:#9a8462;}
+  #intro .pdivider::before,#intro .pdivider::after{content:"";flex:1;height:1px;background:rgba(110,80,44,.26);}
+  #intro .pdivider span{font-size:12px;}
+  #intro .pnote{font-family:"Songti SC","SimSun",serif;font-size:13px;line-height:2.1;color:#5b4a35;}
+  #intro .pnote b{font-weight:700;color:#3d2f21;}
+  #intro .pstart{display:inline-block;margin-top:34px;padding:11px 34px;
+    font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:15px;letter-spacing:5px;
+    color:#f3e9d2;cursor:pointer;background:#6b4f34;border:1px solid #58402a;border-radius:2px;
+    box-shadow:0 3px 0 #4a3523,0 6px 12px rgba(60,40,20,.3);transition:.15s;}
+  #intro .pstart:active{transform:translateY(2px);box-shadow:0 1px 0 #4a3523;}
+  #intro .pno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+    font-family:"Songti SC",serif;font-size:11px;color:#9a8462;letter-spacing:3px;}
+
+  /* ===== 锁屏 ===== */
+  #lock{background:linear-gradient(160deg,#22304a,#0e1626 60%,#0a0f1a);color:#fff;
+    align-items:center;}
+  #lock .lt{margin-top:18px;text-align:center;}
+  #lock .ltime{font-size:64px;font-weight:200;letter-spacing:1px;}
+  #lock .ldate{font-size:14px;opacity:.8;margin-top:-4px;}
+  #lock .noti{margin-top:26px;width:84%;background:rgba(255,255,255,.12);
+    backdrop-filter:blur(6px);border-radius:14px;padding:10px 12px;font-size:13px;}
+  #lock .noti b{font-weight:600;}
+  .keypad{margin-top:auto;margin-bottom:26px;width:84%;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;}
+
+  /* ===== 主页 ===== */
+  #home{background:
+    linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.25)),
+    linear-gradient(150deg,#6a8bd0,#9d7bc8 45%,#d98bb0);}
+  #home .hclock{color:#fff;text-align:center;margin-top:30px;text-shadow:0 1px 6px rgba(0,0,0,.3);}
+  #home .htime{font-size:60px;font-weight:200;}
+  #home .hdate{font-size:14px;opacity:.9;}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;
+    padding:26px 22px;margin-top:8px;}
+  .app{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;}
+  .app .ic{width:58px;height:58px;border-radius:15px;display:flex;align-items:center;
+    justify-content:center;font-size:30px;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.2);}
+  .app .lab{font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);}
+  .badge{position:absolute;top:-4px;right:-6px;background:#fb3b30;color:#fff;
+    font-size:10px;min-width:16px;height:16px;border-radius:9px;padding:0 4px;
+    display:flex;align-items:center;justify-content:center;font-weight:600;
+    border:2px solid rgba(255,255,255,.5);}
+  .app{position:relative;}
+
+  /* 锁屏解锁把手 */
+  .lockhandle{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+    display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:22px;
+    background:rgba(255,255,255,.18);backdrop-filter:blur(8px);color:#fff;
+    font-size:13px;cursor:pointer;white-space:nowrap;}
+  .lockhandle .chev{font-size:15px;line-height:1;}
+
+/* 主页低语（软引导） */
+  /* 他的文字 / 文章 */
+  .essay-body{font-size:15.5px;line-height:2.0;color:#23262e;padding:6px 4px;cursor:text;}
+  .essay-body p{margin:0 0 16px;}
+  /* 打字机光标高亮 */
+  .etype-caret{color:#7a8190;font-weight:400;animation:etypeBlink 1.05s steps(1,end) infinite;margin-left:1px;}
+  @keyframes etypeBlink{50%{opacity:0;}}
+  /* 可点击关键字（聊天/备忘录内） */
+  .kw{color:#2f5fd0;cursor:pointer;border-bottom:1px dashed rgba(47,93,208,.4);}
+  .kw:active{opacity:.55;}
+  .kw.rec{color:#2b8a5b;border-bottom:1px solid rgba(43,138,91,.45);}
+  .kw.rec:after{content:" ✓";font-size:10px;opacity:.75;}
+  /* ===== 聊天列表 ===== */
+  .chatlist{background:#fff;}
+  .chatrow{display:flex;gap:14px;padding:14px 16px;align-items:center;
+    cursor:pointer;border-bottom:1px solid rgba(0,0,0,.07);transition:background .15s;}
+  .chatrow:active{background:#f5f6f8;}
+  .avatar{width:52px;height:52px;border-radius:16px;flex:0 0 52px;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:21px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 2px 7px rgba(0,0,0,.10);}
+  .chatrow .mid{flex:1;min-width:0;}
+  .chatrow .nm{font-size:16.5px;font-weight:600;display:flex;justify-content:space-between;gap:8px;}
+  .chatrow .nm .t{font-size:11px;color:var(--sub);font-weight:400;flex:0 0 auto;
+    align-self:center;}
+  .chatrow .prev{font-size:13.5px;color:#8a8d98;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;margin-top:4px;line-height:1.45;}
+
+  .msgs{padding:18px 14px 26px;background:#eef0f3;display:flex;flex-direction:column;}
+  .bubble{max-width:100%;padding:11px 15px;border-radius:21px;font-size:15px;
+    line-height:1.6;word-break:break-word;position:relative;
+    box-shadow:0 1px 2px rgba(0,0,0,.05);}
+  .bubble.them{background:#fff;align-self:flex-start;border-top-left-radius:16px;
+    border:1px solid rgba(0,0,0,.05);}
+  .bubble.me{background:var(--me);align-self:flex-end;border-top-right-radius:16px;
+    color:#11260c;border:1px solid rgba(0,0,0,.04);}
+  .row{display:flex;margin:8px 0;gap:10px;align-items:flex-start;}
+  .row.me{justify-content:flex-end;gap:0;}
+  .row.grp{margin-top:3px;}
+  .row.them.grp .msgwrap{margin-left:46px;}
+  .sys{text-align:center;font-size:12px;color:#9a9da6;margin:16px 0 10px;}
+  .sys span{background:rgba(0,0,0,.055);padding:5px 11px;border-radius:10px;
+    display:inline-block;line-height:1.5;}
+  .mtime{font-size:10px;color:#aeb1bb;margin:4px 0 0;}
+  .msgwrap{max-width:70%;display:flex;flex-direction:column;}
+  .msgwrap.me{align-items:flex-end;}
+  .msgwrap.them{align-items:flex-start;}
+  .mname{font-size:12px;color:#6f7280;margin:0 0 4px 3px;font-weight:600;letter-spacing:.2px;}
+  .cardmsg{background:#fff;border-radius:16px;padding:12px;min-width:200px;
+    box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:pointer;
+    border:1px solid rgba(0,0,0,.04);transition:.15s;}
+  .cardmsg:active{transform:scale(.985);background:#fafbfc;}
+  .cimgrow{display:flex;gap:5px;margin-bottom:9px;}
+  .cimg{flex:1;height:60px;border-radius:9px;
+    background:linear-gradient(135deg,#c9ccd4,#e6e9ee);}
+  .ct1{font-size:13px;color:var(--ink);font-weight:600;line-height:1.4;}
+  .ct2{font-size:11px;color:var(--sub);margin-top:3px;line-height:1.4;}
+  .cav{width:36px;height:36px;border-radius:11px;color:#fff;flex:0 0 36px;
+    display:flex;align-items:center;justify-content:center;font-size:16px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 2px 5px rgba(0,0,0,.12);}
+  .cardmsg .cav{margin-bottom:8px;}
+  .chatinput{flex:0 0 54px;display:flex;align-items:center;gap:10px;
+    padding:0 14px;background:#f7f8fa;border-top:1px solid rgba(0,0,0,.07);}
+  .cplus{font-size:22px;color:#9aa0ad;cursor:pointer;}
+  .cinput{flex:1;background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:18px;
+    padding:8px 14px;font-size:13px;color:var(--sub);}
+  .cemo{font-size:18px;color:#9aa0ad;cursor:pointer;}
+  .havatar{display:inline-flex;width:28px;height:28px;border-radius:9px;margin-right:8px;
+    vertical-align:middle;align-items:center;justify-content:center;color:#fff;font-size:13px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);}
+
+  /* ===== 备忘录 ===== */
+  .note-item{background:#fff;margin:10px 12px;padding:14px 14px 14px 16px;border-radius:14px;
+    box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;position:relative;transition:.15s;
+    border-left:3px solid var(--amber);}
+  .note-item:active{background:#f7f8fa;transform:scale(.995);}
+  .note-item.locked{border-left-color:#cfd2dc;}
+  .note-item .nt{font-size:16px;font-weight:600;display:flex;justify-content:space-between;gap:8px;}
+  .note-item .np{font-size:12.5px;color:var(--sub);margin-top:7px;line-height:1.6;
+    max-height:42px;overflow:hidden;}
+  .note-item.locked .nt::after{content:"🔒";font-size:13px;}
+  .note-body{padding:18px 18px 28px;font-size:15px;line-height:1.95;white-space:pre-wrap;
+    color:#23252b;}
+  /* 整篇纪念文 · 草稿 */
+  .essay-doc{background:#fff;min-height:100%;}
+  .essay-cover{padding:30px 22px 20px;text-align:center;border-bottom:1px solid #eceef2;}
+  .essay-cover .ec-t{font-size:20px;font-weight:700;color:#23252b;letter-spacing:1px;}
+  .essay-cover .ec-s{font-size:12px;color:#9aa0ad;margin-top:10px;letter-spacing:.5px;}
+  .essay-para{padding:20px 20px;border-bottom:1px solid #f0f1f4;}
+  .essay-para.open{cursor:pointer;}
+  .essay-para.open:active{background:#fafbfc;}
+  .essay-para .ep-hd{font-size:13px;font-weight:600;color:#c9971f;margin-bottom:12px;}
+  .essay-para .ep-tag{float:right;font-size:11px;font-weight:400;color:#2f5fd0;}
+  .essay-para .ep-body{font-size:15px;line-height:2.05;color:#2b2d33;}
+  .ep-fill{color:#2f5fd0;border-bottom:1px dashed #2f5fd0;padding:0 3px;}
+  .ep-blank{color:#c4c8d0;border-bottom:1px solid #d8dbe2;padding:0 2px;}
+  .essay-para.locked{opacity:.62;}
+  .essay-para.locked .ep-hd{color:#aeb2bb;}
+  .ep-lock{font-size:15px;line-height:2.1;color:#d2d5dc;letter-spacing:2px;user-select:none;}
+  .ep-done-hd{color:#9aa0ad;font-size:13px;margin-bottom:12px;}
+  .keymsg{color:#fb3b30;font-size:12px;margin-top:8px;min-height:14px;}
+
+  /* ===== 相册 ===== */
+  .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;}
+  .photo{aspect-ratio:1;border-radius:8px;overflow:hidden;position:relative;cursor:pointer;
+    transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .photo:active{transform:scale(.96);}
+  .photo .cap{position:absolute;left:0;right:0;bottom:0;font-size:10px;color:#fff;
+    background:linear-gradient(transparent,rgba(0,0,0,.62));padding:12px 7px 6px;
+    line-height:1.35;}
+  .lb-img{width:88%;height:min(78vw,360px);flex:0 0 auto;border-radius:18px;
+    background-size:cover;background-position:center;background-repeat:no-repeat;
+    box-shadow:0 10px 40px rgba(0,0,0,.5);}
+
+
+  /* ===== 检索 ===== */
+  .searchbar{margin:12px 12px 6px;display:flex;gap:8px;}
+  .searchbar input{flex:1;border:1px solid rgba(0,0,0,.07);border-radius:22px;padding:10px 15px;
+    font-size:14px;outline:none;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:.15s;}
+  .searchbar input:focus{border-color:var(--accent);}
+  .searchbar button{border:none;background:var(--accent);color:#fff;border-radius:22px;
+    padding:0 18px;font-size:14px;cursor:pointer;font-weight:600;transition:.15s;}
+  .searchbar button:active{transform:scale(.96);}
+  .semp{color:var(--sub);font-size:13px;text-align:center;margin-top:28px;padding:0 32px;line-height:1.8;}
+
+
+  .danger{color:#fb3b30;cursor:pointer;}
+  .knowlist{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);margin:8px 0;}
+  .knowlist .kl-title{font-size:13px;color:var(--sub);padding:12px 15px 6px;letter-spacing:.3px;line-height:1.5;}
+  .knowitem{padding:12px 15px;border-bottom:1px solid rgba(0,0,0,.05);display:flex;gap:10px;align-items:flex-start;}
+  .knowitem:last-child{border-bottom:none;}
+  .knowitem .kmark{flex:0 0 18px;width:18px;height:18px;border-radius:50%;margin-top:1px;
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;
+    background:#cfd2dc;}
+  .knowitem.done .kmark{background:#34c759;}
+  .knowitem .kbody{flex:1;}
+  .knowitem .kt{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4;}
+  .knowitem .kc{font-size:12px;color:var(--sub);margin-top:3px;line-height:1.5;}
+  .knowitem.done .kc{color:#34c759;}
+
+  /* ===== 开场 / 尾声 ===== */
+  .ending{background:linear-gradient(180deg,#11131c,#0a0b10);color:#e9eaf0;padding:36px 26px;
+    overflow-y:auto;}
+  .ending h2{font-size:21px;font-weight:700;margin:0 0 16px;text-align:center;letter-spacing:2px;}
+  .ending p{font-size:14.5px;line-height:2;color:#d3d6df;margin:0 0 14px;}
+  .ending .sig{text-align:right;color:#9aa0b0;font-style:italic;margin-top:18px;}
+  .ending .again{margin-top:24px;background:transparent;border:1px solid #3a6df0;color:#9ab4f5;
+    width:100%;padding:12px;border-radius:12px;font-size:14px;cursor:pointer;}
+  .toast{position:absolute;top:60px;left:50%;transform:translateX(-50%);
+    background:rgba(0,0,0,.8);color:#fff;font-size:13px;padding:9px 16px;border-radius:20px;
+    z-index:50;opacity:0;transition:.3s;pointer-events:none;max-width:80%;text-align:center;}
+  .toast.show{opacity:1;}
+  /* ===== 聊天内搜索 / 选择 ===== */
+  .chatsearch{display:flex;align-items:center;gap:7px;padding:9px 12px;
+    background:rgba(247,248,250,.9);border-bottom:1px solid rgba(0,0,0,.06);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+  .chatsearch input{flex:1;border:none;background:#fff;border-radius:18px;padding:8px 13px;
+    font-size:13px;outline:none;box-shadow:0 1px 2px rgba(0,0,0,.04);color:var(--ink);}
+  .chatsearch input::placeholder{color:var(--sub);}
+  .chatsearch .csearchic{font-size:13px;color:var(--sub);padding-right:4px;}
+  /* ===== 信息：消息/通讯录 双栏 ===== */
+  .ctabs{display:flex;gap:4px;margin:10px 14px 2px;background:#e9ebf0;border-radius:10px;padding:3px;}
+  .ctab{flex:1;text-align:center;padding:7px 0;border-radius:8px;font-size:13px;color:#667;cursor:pointer;transition:.15s;}
+  .ctab.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .cgroup{padding:12px 16px 4px;font-size:12px;color:#8b90a0;letter-spacing:2px;}
+  /* ===== 浏览器 ===== */
+  .webcard{background:#fff;margin:8px 12px;border-radius:14px;overflow:hidden;
+    box-shadow:0 1px 3px rgba(0,0,0,.06);transition:.15s;border-left:3px solid var(--accent);}
+  .webcard:active{transform:scale(.995);background:#fafbfc;}
+  .webcard .wurl{font-size:11px;color:#0a8a3a;padding:11px 14px 3px;word-break:break-all;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  .webcard .wt{font-size:15px;font-weight:600;padding:2px 14px;line-height:1.5;color:var(--ink);}
+  .webcard .ws{font-size:13px;color:#6a6d78;padding:6px 14px 13px;line-height:1.7;}
+  /* ===== 葬礼照片故事 ===== */
+  .fcard{background:#161922;border-radius:14px;overflow:hidden;margin:0 0 14px;box-shadow:0 4px 14px rgba(0,0,0,.35);}
+  .fcard .fimg{width:100%;aspect-ratio:4/3;}
+  .fcard .ft{color:#fff;font-size:15px;font-weight:600;padding:12px 14px 2px;}
+  .fcard .fc{color:#cfd2dc;font-size:13.5px;line-height:1.7;padding:6px 14px 14px;}
+  .attchip.me{background:#2a3a2e;border-color:#3a5a3e;color:#bfe6c4;}
+
+
+/* ===== 新玩法：预设消息 / 拼图 / 截图 / 旧手机 ===== */
+.asks{flex:0 0 auto;max-height:38%;overflow-y:auto;background:#f7f8fa;
+  border-top:1px solid rgba(0,0,0,.07);padding:8px 12px calc(24px + env(safe-area-inset-bottom));}
+.askhead{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;
+  color:#5a6b8c;cursor:pointer;padding:3px 0;letter-spacing:1px;}
+.askhead .chev{display:inline-block;font-size:14px;transition:transform .18s;}
+.asks:not(.collapsed) .askhead .chev{transform:rotate(180deg);}
+.asks.collapsed{padding-bottom:calc(10px + env(safe-area-inset-bottom));}
+.asks.collapsed .askbody{display:none;}
+.aslabel{font-size:11px;color:#9aa0ad;text-align:center;margin-bottom:8px;letter-spacing:1px;}
+.qbtn{display:block;width:100%;box-sizing:border-box;margin:6px 0;border:1px solid #cfd6e6;
+  background:#fff;color:#2f5fd0;padding:10px 14px;border-radius:12px;font-size:13.5px;
+  cursor:pointer;text-align:left;transition:.15s;}
+.qbtn:hover{background:#eef3ff;}
+.qbtn:active{transform:scale(.99);}
+.qbtn.reviewed{background:#f4f5f8;color:#7a8190;border-color:#e0e3ea;font-size:12.5px;}
+.qbtn.reviewed:hover{background:#eceef3;}
+.rvtag{float:right;font-size:10.5px;color:#a0a6b2;border:1px solid #d3d7e0;
+  border-radius:8px;padding:1px 6px;margin-left:8px;}
+.review-flash{animation:rvflash 1.8s ease;}
+@keyframes rvflash{0%,100%{background:transparent;}20%,70%{background:rgba(255,214,102,.5);}}
+.msgs{padding-bottom:14px;}
+.typing .bubble{color:#9aa0ad;letter-spacing:2px;}
+.typing .cav{opacity:.7;}
+
+/* 拼图 */
+.pzlead{font-size:13px;color:var(--sub);line-height:1.7;margin:6px 4px 14px;}
+.pztext{background:#fff;border-radius:14px;padding:16px 14px;line-height:2.15;font-size:14.5px;
+  color:#23252b;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.blank{display:inline-block;min-width:56px;padding:1px 8px;margin:0 2px;border-radius:6px;
+  background:#eef3ff;color:#2f5fd0;border-bottom:1px dashed #2f5fd0;cursor:pointer;text-align:center;}
+.blank.filled{background:#eaf7ef;color:#2a7a4a;border-bottom-color:#2a7a4a;}
+.oplabel{font-size:12px;color:#9aa0ad;margin:18px 4px 10px;}
+.recword:active{transform:scale(.97);}
+.opts{display:flex;flex-direction:column;gap:8px;padding:0 2px;}
+.opt{border:1px solid #d8dbe2;background:#fff;border-radius:10px;padding:10px 12px;
+  font-size:13.5px;color:#33363e;text-align:left;cursor:pointer;line-height:1.55;}
+.opt:active{transform:scale(.995);}
+.opt.used{opacity:.4;background:#f2f3f5;cursor:default;}
+.pzmsg{color:#c0493f;font-size:13px;margin:16px 4px 4px;line-height:1.6;}
+.cluebox{margin:18px 2px 4px;padding:12px;border:1px solid #e6dcae;background:#fffdf3;border-radius:12px;}
+.cluetitle{font-size:12px;color:#97833c;margin:0 2px 8px;line-height:1.5;}
+.cluebtn{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px 12px;
+  border:1px dashed #b9a24a;background:#fff;border-radius:10px;color:#8a7320;
+  font-size:13px;cursor:pointer;line-height:1.5;text-align:left;}
+.cluebtn:active{background:#fff6d8;}
+.cluebtn.synth{background:#f6f0ff;border-color:#b9a2e0;color:#6b4fa8;}
+.cluebtn.synth:active{background:#ece0ff;}
+/* 推理合成页 */
+.synthcard{margin:22px 12px;padding:20px 18px;border:1px solid #ded2f3;border-radius:16px;
+  background:linear-gradient(155deg,#faf7ff,#f2ecff);}
+.synthbadge{display:inline-block;font-size:11px;letter-spacing:2px;color:#8a6fc0;
+  border:1px solid #c9b6ea;border-radius:20px;padding:3px 12px;margin-bottom:16px;}
+.synthintro{font-size:13.5px;color:#6b5a86;line-height:1.8;margin-bottom:18px;}
+.synthq{font-size:15px;color:#3a2f4d;line-height:1.8;font-weight:500;margin-bottom:20px;}
+.synthopts{display:flex;flex-direction:column;gap:10px;}
+.synthopt{border:1px solid #d3c4ee;background:#fff;border-radius:10px;padding:12px 14px;
+  font-size:14px;color:#4a3a63;text-align:left;cursor:pointer;line-height:1.5;}
+.synthopt:active{transform:scale(.99);}
+.synthopt.right{background:#eaf7ef;border-color:#7fbf98;color:#2a7a4a;}
+.synthopt.wrong{background:#fdecec;border-color:#e2a0a0;color:#b84545;}
+.synthfb{font-size:13px;line-height:1.7;margin-top:18px;min-height:20px;}
+.synthfb.ok{color:#2a7a4a;}
+.synthfb.no{color:#b84545;}
+.synthhint{font-size:12px;color:#9a8fb0;margin-top:22px;text-align:center;line-height:1.6;}
+.clue-hl{outline:2px solid #e0a020;background:rgba(255,214,102,.5);border-radius:4px;}
+/* 分级提示 */
+.hintbtn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+  border-radius:50%;border:1px solid #e0a020;background:#fff9e6;color:#a8801a;
+  font-size:15px;font-weight:700;cursor:pointer;line-height:1;flex:0 0 26px;}
+.hintbtn:active{background:#fdeeb8;}
+.hintbox{margin:16px 2px 4px;padding:14px;border:1px solid #e6dcae;background:#fffdf3;border-radius:12px;}
+.hintcard{border:1px solid #eadfae;background:#fff;border-radius:10px;padding:12px;margin:10px 0;}
+.hintword{font-size:14px;color:#7a6518;font-weight:600;margin-bottom:8px;}
+.hintslot{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:8px;background:#f3e6b3;
+  color:#8a6a10;font-size:11.5px;font-weight:600;vertical-align:1px;}
+.hintsqs{display:flex;gap:10px;margin:8px 0 4px;align-items:stretch;}
+.hintsq{flex:1 1 0;min-height:78px;box-sizing:border-box;border-radius:10px;border:1px dashed #c9b56a;
+  background:#fffdf3;color:#6b5f3a;font-size:12.5px;line-height:1.6;padding:10px 8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  cursor:pointer;text-align:center;user-select:none;}
+.hintsq:active{background:#fdeeb8;}
+.hintsq .lockico{font-size:20px;line-height:1;}
+.hintsq .lockno{font-size:11px;color:#b3a26a;letter-spacing:.5px;}
+.hintsq.on{border-style:solid;border-color:#e0a020;background:#fff3c9;color:#6b5f3a;}
+.hintsq.on .lockno{color:#a8801a;}
+.hintsq .sqt{font-weight:600;color:#7a6518;}
+.hintsq .sqsub{font-size:11.5px;color:#8a7c55;}
+.hintsq .sqgo{font-weight:600;color:#7a6518;}
+.hintline{font-size:13px;color:#6b5f3a;line-height:1.7;margin:6px 0;padding-left:14px;position:relative;}
+.hintline:before{content:"·";position:absolute;left:3px;color:#c1a94e;}
+.hintline.sub{color:#8a7c55;font-size:12.5px;}
+.hintlock{font-size:12px;color:#b0a480;line-height:1.7;margin:6px 0;}
+.hintaction{display:inline-block;margin-top:8px;padding:8px 14px;border:1px dashed #c1a94e;
+  background:#fffdf3;border-radius:9px;color:#8a7320;font-size:12.5px;cursor:pointer;}
+.hintaction:active{background:#fff6d8;}
+.hintaction.go{border-style:solid;background:#fff6d8;color:#7a6518;}
+/* 确认弹窗 */
+.dlgmask{position:fixed;inset:0;z-index:80;background:rgba(20,22,28,.42);
+  display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;}
+.dlg{width:100%;max-width:300px;box-sizing:border-box;background:#fffdf3;border:1px solid #e6dcae;
+  border-radius:14px;padding:20px 18px 14px;box-shadow:0 10px 30px rgba(0,0,0,.22);text-align:center;}
+.dlgmsg{font-size:14px;color:#5c5230;line-height:1.7;margin-bottom:16px;}
+.dlgbtns{display:flex;gap:10px;}
+.dlgbtn{flex:1 1 0;padding:9px 0;border-radius:9px;font-size:13px;cursor:pointer;
+  border:1px solid #d8c98c;background:#fff;color:#8a7c55;}
+.dlgbtn:active{background:#f6efd6;}
+.dlgbtn.ok{border-color:#e0a020;background:#ffd24a;color:#4a3c00;font-weight:600;}
+.pzhint{display:flex;align-items:center;gap:8px;margin:14px 4px 2px;font-size:12.5px;color:#a8801a;}
+/* 跳去找线索后的浮动返回条 */
+.cluebar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;
+  display:flex;align-items:center;gap:10px;max-width:88%;box-sizing:border-box;
+  padding:9px 12px;border-radius:22px;background:rgba(40,44,52,.94);color:#f3f4f7;
+  font-size:12.5px;line-height:1.5;box-shadow:0 4px 16px rgba(0,0,0,.28);}
+.cluebar-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cluebar-b{flex:0 0 auto;padding:5px 12px;border-radius:14px;background:#ffd24a;color:#4a3c00;
+  font-weight:600;cursor:pointer;}
+
+/* 代码渲染的截图 */
+.codeshot{padding:6px 4px;}
+.transfer,.envelope{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.15);}
+.ts-h{font-size:14px;font-weight:600;color:#333;text-align:center;margin-bottom:14px;
+  border-bottom:1px solid #eee;padding-bottom:10px;}
+.ts-row{display:flex;justify-content:space-between;font-size:13.5px;color:#333;margin-top:14px;}
+.ts-sub{font-size:11px;color:#9aa0ad;margin-top:4px;}
+.ts-note{font-size:12px;color:#666;margin-top:18px;line-height:1.6;}
+.env-top{font-size:12px;color:#9aa0ad;letter-spacing:2px;}
+.env-paper{margin-top:12px;font-size:16px;line-height:2;color:#2b2b2b;font-family:serif;}
+/* 拾页论坛截图（代码渲染） */
+.forum{background:#14161c;border-radius:12px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.25);}
+.fm-h{font-size:13px;color:#cfd2dc;font-weight:600;border-bottom:1px solid #2a2d36;padding-bottom:10px;}
+.fm-h span{font-size:11px;color:#7d8494;font-weight:400;margin-left:6px;}
+.fm-u{font-size:12px;color:#8b93a5;margin:12px 0 8px;}
+.fm-sign{color:#5f6675;font-size:11px;margin-left:8px;}
+.fm-post{font-size:14px;line-height:1.9;color:#e4e6ec;background:#1c1f27;border-radius:8px;padding:12px;}
+.fm-mem{color:#d9c7a3;}
+.fm-art{font-size:12px;color:#9aa0ad;background:#1c1f27;border:1px dashed #333844;border-radius:8px;padding:18px 10px;text-align:center;line-height:1.8;}
+.fm-rep{font-size:12px;color:#868e9e;margin-top:9px;}
+.fm-rep b{color:#c9971f;}
+.fm-rep i{font-style:normal;color:#6f7a90;margin-right:7px;}
+.fm-me{font-size:12.5px;color:#6fa8c7;margin-top:5px;}
+.fm-line{height:1px;background:#2a2d36;margin:14px 0;}
+.code-thumb-forum_write,.code-thumb-forum_draw,.code-thumb-forum_memorial,.code-thumb-forum_market,.code-thumb-forum_cats{background:#14161c;color:#cfd2dc;}
+
+/* 旧手机 */
+.phone-sec{background:#141821;border:1px solid #262c38;border-radius:12px;
+  padding:14px;margin-bottom:14px;}
+.ps-h{font-size:12px;color:#8b93a5;letter-spacing:1px;margin-bottom:8px;}
+.ps-b{font-size:13.5px;line-height:1.9;color:#dfe2ea;white-space:pre-wrap;}
+.deleted{color:#7d8290;text-decoration:line-through;margin-top:6px;}
+
+/* 结局按钮渐显 */
+button.again{transition:opacity .5s ease;}
+
+
+.photo-thumb{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;}
+.code-thumb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;
+  color:#8a8f99;font-size:15px;font-weight:600;letter-spacing:2px;}
+
+  /* ===== 恢复旧版精致主界面 ===== */
+  #home{background:
+    linear-gradient(180deg, rgba(0,0,0,0) 58%, rgba(0,0,0,.28)),
+    linear-gradient(150deg,#6a8bd0,#9d7bc8 45%,#d98bb0);}
+  #home .hclock{color:#fff;text-align:center;margin-top:34px;text-shadow:0 1px 6px rgba(0,0,0,.3);}
+  #home .htime{font-size:62px;font-weight:200;letter-spacing:1px;line-height:1.05;}
+  #home .hdate{font-size:14px;opacity:.92;margin-top:2px;}
+  #home .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 8px;
+    padding:30px 22px 8px;margin-top:6px;}
+  #home .app{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;position:relative;
+    transition:opacity .15s,transform .1s;}
+  #home .app:active{transform:scale(.94);}
+  #home .app .ic{width:58px;height:58px;border-radius:15px;display:flex;align-items:center;
+    justify-content:center;font-size:29px;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.22);}
+  #home .app .lab{font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);}
+  #home .app.zero{opacity:.55;cursor:default;}
+  #home .app.zero:active{transform:none;}
+  #home .app.zero .ic{background:rgba(255,255,255,.28)!important;box-shadow:none;
+    border:1px solid rgba(255,255,255,.35);}
+  #home .badge{position:absolute;top:-4px;right:-6px;background:#fb3b30;color:#fff;
+    font-size:10px;min-width:16px;height:16px;border-radius:9px;padding:0 4px;
+    display:flex;align-items:center;justify-content:center;font-weight:600;
+    border:2px solid rgba(255,255,255,.6);}
+  #home .stagebtn{margin:16px auto 0;display:block;background:rgba(255,255,255,.9);color:#5a4a72;
+    border:none;border-radius:20px;padding:9px 20px;font-size:13.5px;font-weight:600;cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);}
+  #home .stagebtn:active{transform:scale(.97);}
+
+
+  /* 锁屏皮肤 */
+  #lock .noti{margin-top:20px;width:84%;background:rgba(255,255,255,.12);
+    backdrop-filter:blur(6px);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.6;}
+  #lock .noti b{font-weight:600;}
+  /* 备忘录底部说明 */
+  .note-foot{margin:14px 12px 8px;color:var(--sub);font-size:12.5px;line-height:1.6;text-align:center;}
+
+</style>
+</head>
+<body>
+<div id="phone">
+  <div id="notch"></div>
+  <div id="statusbar"><span id="clock">--:--</span>
+    <span class="icons">
+      <svg width="16" height="12" viewBox="0 0 17 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="1"/><rect x="9" y="3" width="3" height="9" rx="1"/><rect x="13.5" y="0.5" width="3" height="11.5" rx="1"/></svg>
+      <svg width="24" height="12" viewBox="0 0 24 12"><rect x="0.5" y="0.5" width="20" height="11" rx="3" fill="none" stroke="#fff" opacity=".45"/><rect x="2.2" y="2.2" width="14" height="7.6" rx="1.6" fill="#fff"/><rect x="21.8" y="3.6" width="2" height="4.8" rx="1" fill="#fff" opacity=".45"/></svg>
+    </span></div>
+  <div id="screen"></div>
+  <div class="homebar onlight" id="homebar"></div>
+</div>
+
+<script>
+const IMG={"p_receipt":"迟晤_图片/p_receipt.jpg","p_sketch":"迟晤_图片/p_sketch.jpg","p_funeral":"迟晤_图片/p_funeral.jpg","p_book":"迟晤_图片/p_book.jpg","p_phone":"迟晤_图片/p_phone.jpg","p_snow":"迟晤_图片/p_snow.jpg","p_alley":"迟晤_图片/p_alley.jpg","p_box":"迟晤_图片/p_box.jpg","p_cat":"迟晤_图片/p_cat.jpg","p_umbrella":"迟晤_图片/p_umbrella.jpg","p_localgaz":"迟晤_图片/p_localgaz.jpg","p_wreath":"迟晤_图片/p_wreath.jpg","p_xiaoyu":"迟晤_图片/p_xiaoyu.jpg","p_ticket":"迟晤_图片/p_ticket.jpg","p_snowdraw":"迟晤_图片/p_snowdraw.jpg","p_card":"迟晤_图片/p_card.jpg","p_snowcolor":"迟晤_图片/p_snowcolor.jpg","p_suggest":"迟晤_图片/p_suggest.jpg"};
+/* =======================================================================
+   迟晤 · 聊天记录解密游戏
+   主题：在只言片语里，认识一个来不及见的人
+   ======================================================================= */
+
+const SAVE_KEY = "zhiyuan_save_v1";
+const PHONE_KEY = "0317";
+const FUNERAL_LOCKED_TIP = "现在还不能去参加葬礼，先去其他地方看看吧。";
+
+const state = {
+  started:false, unlocked:false,
+  introSeen:false,    // 是否看过开场页
+  stage:1,            // 1 葬礼前（第一段未提交）/ 2 第一段已提交、待参加葬礼 / 3 葬礼后 / 4 纪念文
+  sub:0,              // 阶段三子进度 0..5
+  asked:{},           // 已发送的预设消息
+  chatLog:{},         // 各会话里玩家问过的问答对话（持久化，切走/续玩不丢）
+  seen:{},
+  newGroup:false,     // 「屿声的事」小群是否出现
+  funeralAttended:false, // 是否已经参加过葬礼（由第一段提交解锁，参加后进入葬礼后）
+  funeralRead:false,  // 阶段二 F 问答是否读完
+  puzzles:{},         // p1..p5 完成标记
+  xiaoyuAdded:false,
+  phoneUnlocked:false,
+  memorialShown:false,
+  afterwordShown:false,
+  chattab:"msgs",
+  asksCollapsed:true,   // 预设消息面板默认折叠，避免遮挡聊天
+  recorded:[],          // 聊天里点过的划线词条，用于补全备忘录
+  hintLevel:{},         // 每个缺词提示解锁到第几级：key = pid:w
+  lastAct:"home"        // 上次退出时所在界面，用于自动续玩
+};
+
+function saveGame(){
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify({...state})); }catch(e){}
+}
+function loadGame(){
+  let d=null;
+  try{ const s=localStorage.getItem(SAVE_KEY); if(s) d=JSON.parse(s); }catch(e){ return; }
+  if(!d) return;
+  Object.assign(state, d);
+  /* 旧存档没有 funeralAttended：已完成第一段的旧进度保留为已参加；旧版在 p1 前进入 stage=2 的档回到葬礼前。 */
+  if(d.funeralAttended===undefined){
+    state.funeralAttended=!!state.puzzles.p1||state.stage>=3||state.sub>=1;
+    if(!state.puzzles.p1&&state.stage===2)state.stage=1;
+  }
+}
+function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
+
+/* ---------- 数据：聊天 ---------- */
+/* 消息字段：r=sys/me/them, t=时间, x=文本, name=群内发送者, early=true(更早记录), after=true(葬礼后新消息)
+   预设消息：asks:[{id,q,replies:[{name,x}],unlock?}] */
+const CHATS = {
+
+  /* 阶段一 · 旧书交换群 */
+  paper:{
+    name:"纸页漂流", avatar:"纸", color:"#54796b", time:"10/04",
+    preview:"苔灯：他妹妹刚才用他号回我了。说他走了。",
+    members:["苔灯","晚风","纸飞机","青豆","旧船票","南枝","野渡","橘子汽水","雨停之前","云上的信","山茶不晚","大橘","屿声","慢一格"],
+    msgs:[
+      {r:"sys",x:"纸页漂流 · 旧书交换群 · 14人"},
+      {r:"them",name:"苔灯",t:"20:11",x:"你们还记得屿声吗？"},
+      {r:"them",name:"晚风",t:"20:12",x:"记得呀，好久没冒泡了。"},
+      {r:"them",name:"纸飞机",t:"20:13",x:"他怎么了？"},
+      {r:"them",name:"苔灯",t:"20:14",x:"他妹妹刚才用他号回我了。说他走了。葬礼后天。"},
+      {r:"them",name:"晚风",t:"20:14",x:"……"},
+      {r:"them",name:"纸飞机",t:"20:15",x:"走了是什么意思？"},
+      {r:"them",name:"苔灯",t:"20:15",x:"就是走了。"},
+      {r:"them",name:"晚风",t:"20:16",x:"……"},
+      {r:"them",name:"旧船票",t:"20:16",x:"……"},
+      {r:"them",name:"青豆",t:"20:17",x:"他上个月还给我寄了书。"},
+      {r:"them",name:"南枝",t:"20:18",x:"我前两天还想着问他借的那本书看完没有呢。"},
+      {r:"them",name:"苔灯",t:"20:19",x:"有人要去吗？我拉个小群，要去的私聊我一下。"},
+      {r:"them",name:"晚风",t:"20:19",x:"我去我去。"},
+      {r:"them",name:"纸飞机",t:"20:20",x:"我也去。"},
+      {r:"them",name:"纸飞机",t:"20:20",x:"慢一格你去吗？你俩不是聊得挺好？"},
+      {r:"them",name:"青豆",t:"20:21",x:"你们去的话帮我带句话，就说青豆谢谢他的书。"},
+      {r:"them",name:"旧船票",t:"20:21",x:"我去不了，后天出差。苔灯你帮我送个花圈吧。"},
+      {r:"them",name:"苔灯",t:"20:22",x:"好。"},
+      /* 阶段三 · 更早记录 */
+      {r:"sys",early:true,x:"—— 更早 · 三个月前 ——"},
+      {r:"them",name:"云上的信",early:true,t:"",x:"屿声屿声，《雪国》买哪个版本好"},
+      {r:"them",name:"屿声",early:true,t:"",x:"你看谁译的顺眼就买谁。"},
+      {r:"them",name:"云上的信",early:true,t:"",x:"我没看过啊。"},
+      {r:"them",name:"屿声",early:true,t:"",x:"那先看侍桁那版。老点，但能看。"},
+      {r:"them",name:"云上的信",early:true,t:"",x:"能看就行。"},
+      {r:"them",name:"雨停之前",early:true,t:"",x:"他那本纸都黄了。"},
+      {r:"them",name:"屿声",early:true,t:"",x:"黄了正常。"},
+      {r:"them",name:"大橘",early:true,t:"",x:"黄了说明真翻过。"},
+      {r:"them",name:"云上的信",early:true,t:"",x:"行，我先去图书馆翻翻。"},
+      {r:"sys",early:true,x:"—— 更早 · 两个月前 ——"},
+      {r:"them",name:"晚风",early:true,t:"",x:"屿声上次帮我找的那本绝版书到了吗？"},
+      {r:"them",name:"屿声",early:true,t:"",x:"到了。市集给你。"},
+      {r:"them",name:"纸飞机",early:true,t:"",x:"屿声你寄给我的书里怎么老夹小票？"},
+      {r:"them",name:"屿声",early:true,t:"",x:"手边只有这个。"},
+      {r:"them",name:"苔灯",early:true,t:"",x:"屿声你这人说话像写诗。"},
+      {r:"them",name:"屿声",early:true,t:"",x:"。"},
+      {r:"me",early:true,t:"",x:"他画的小票画确实好看。"},
+      {r:"them",name:"屿声",early:true,t:"",x:"。"},
+      {r:"them",name:"橘子汽水",early:true,t:"",x:"屿声又寄书了？这个月第几回了"},
+      {r:"them",name:"屿声",early:true,t:"",x:"顺手。"},
+      {r:"them",name:"大橘",early:true,t:"",x:"顺手能顺手出快递费啊"},
+      {r:"them",name:"屿声",early:true,t:"",x:"旧书不值钱。"},
+      {r:"them",name:"野渡",early:true,t:"",x:"书不值钱，快递费值钱"},
+      {r:"them",name:"屿声",early:true,t:"",x:"。"},
+      {r:"them",name:"大橘",early:true,t:"",x:"下次到付。"},
+      {r:"them",name:"野渡",early:true,t:"",x:"他肯定又提前付了。"},
+      {r:"sys",early:true,x:"—— 更早 · 一个半月前 ——"},
+      {r:"them",name:"苔灯",early:true,t:"",x:"屿声你最近怎么老不在？"},
+      {r:"them",name:"屿声",early:true,t:"",x:"忙。"},
+      {r:"them",name:"晚风",early:true,t:"",x:"忙什么？"},
+      {r:"them",name:"屿声",early:true,t:"",x:"上班。"},
+      {r:"them",name:"纸飞机",early:true,t:"",x:"你天天上班？"},
+      {r:"them",name:"屿声",early:true,t:"",x:"夜班。"},
+      {r:"me",early:true,t:"",x:"你注意身体。"},
+      {r:"them",name:"屿声",early:true,t:"",x:"嗯。"},
+      {r:"sys",early:true,x:"—— 更早 · 一个月前 ——"},
+      {r:"them",name:"苔灯",early:true,t:"",x:"屿声最近话更少了。"},
+      {r:"them",name:"晚风",early:true,t:"",x:"他是不是病了？"},
+      {r:"them",name:"纸飞机",early:true,t:"",x:"我问过他，他说“没事”。"},
+      {r:"me",early:true,t:"",x:"他跟我说“最近忙”。"},
+      {r:"them",name:"苔灯",early:true,t:"",x:"他这人，什么都不说。"},
+      {r:"them",name:"晚风",early:true,t:"",x:"算了，他不说就别问了。"},
+      {r:"them",name:"纸飞机",early:true,t:"",x:"嗯。"},
+      {r:"them",name:"山茶不晚",early:true,t:"",x:"他上个月还帮我找过一本"},
+      {r:"them",name:"山茶不晚",early:true,t:"",x:"找完就没声了"},
+      {r:"them",name:"大橘",early:true,t:"",x:"我以为他换工作了"},
+      {r:"them",name:"野渡",early:true,t:"",x:"换工作跟退群两码事"},
+      {r:"them",name:"橘子汽水",early:true,t:"",x:"他没退"},
+      {r:"them",name:"橘子汽水",early:true,t:"",x:"我刚看了，还在群里"},
+      {r:"them",name:"雨停之前",early:true,t:"",x:"在群里也算在。"},
+      {r:"them",name:"山茶不晚",early:true,t:"",x:"在就行。"},
+      /* 阶段三 · 葬礼后新消息 */
+      {r:"sys",after:true,x:"—— 葬礼后 ——"},
+      {r:"them",name:"小雨",after:true,t:"",x:"葬礼完了。谢谢你们来。"},
+      {r:"them",name:"苔灯",after:true,t:"",x:"节哀。"},
+      {r:"them",name:"晚风",after:true,t:"",x:"有事随时说呀。"},
+      {r:"them",name:"纸飞机",after:true,t:"",x:"猫我帮你搬。"},
+      {r:"them",name:"小雨",after:true,t:"",x:"@慢一格 我哥手机里有一张画，画的是你。我拍给你看。"},
+      {r:"them",name:"小雨",after:true,type:"photo",n:1,t:"",x:"小票替我问好",by:"小雨"},
+      {r:"them",name:"小雨",after:true,t:"",x:"他画了好几张，都是你。"},
+      {r:"them",name:"苔灯",after:true,t:"",x:"他画过我们吗？"},
+      {r:"them",name:"小雨",after:true,t:"",x:"画过。每个人都有。他画了一整套，存在手机里。"},
+      {r:"them",name:"晚风",after:true,t:"",x:"……"},
+      {r:"them",name:"纸飞机",after:true,t:"",x:"……"},
+      {r:"them",name:"小雨",after:true,t:"",x:"他说“等见面了，一张一张给他们看”。"},
+      {r:"them",name:"苔灯",after:true,t:"",x:"他没等到。"},
+      {r:"them",name:"小雨",after:true,t:"",x:"嗯。"},
+      {r:"them",name:"山茶不晚",after:true,t:"",x:"今天才知道他叫陈屿"},
+      {r:"them",name:"橘子汽水",after:true,t:"",x:"聊了两年，一直只知道他叫屿声"},
+      {r:"them",name:"云上的信",after:true,t:"",x:"他上个月还回过我。我说等我考完试找他聊"},
+      {r:"them",name:"云上的信",after:true,t:"",x:"没等到"},
+      {r:"them",name:"大橘",after:true,t:"",x:"我去后巷看过。猫碗还在，粮我添了点"},
+      {r:"them",name:"野渡",after:true,t:"",x:"……"},
+      {r:"them",name:"雨停之前",after:true,t:"",x:"他寄的书我还没还"},
+      {r:"them",name:"苔灯",after:true,t:"",x:"不用还了。留着吧"},
+      {r:"them",name:"雨停之前",after:true,t:"",x:"嗯"},
+      {r:"them",name:"大橘",after:true,t:"",x:"猫碗我明天再看一眼。"},
+      {r:"them",name:"苔灯",after:true,t:"",x:"粮别放太多，它挑。"}
+    ],
+    asks:[
+      {id:"G1",q:"屿声是谁？",replies:[
+        {name:"苔灯",x:"？你跟他私聊比群里都多。"},
+        {name:"晚风",x:"慢一格你别吓我呀。"},
+        {name:"纸飞机",x:"我跟你说，就那个总在凌晨冒泡的，说话特短。"},
+        {name:"苔灯",x:"你翻翻你俩私聊。"}]},
+      {id:"G2",q:"他怎么了？",replies:[
+        {name:"苔灯",x:"不知道。他妹妹只说“走了”。"}]},
+      {id:"G3",q:"他妹妹是谁？",replies:[
+        {name:"苔灯",x:"小雨。刚用他号回我的。"},
+        {name:"晚风",x:"她说后天葬礼。你去吗？"}]},
+      {id:"G4",q:"我私聊你了。",needSeen:"yusheng",replies:[
+        {name:"苔灯",x:"行。我拉你进小群。"}],unlock:"newgroup"}
+    ]
+  },
+
+  /* 苔灯私聊 */
+  taideng:{
+    name:"苔灯", avatar:"苔", color:"#d98324", time:"10/04",
+    preview:"苔灯：葬礼你去不去？给个话，我好统计。",
+    sign:"书非借不能读",
+    msgs:[
+      {r:"sys",x:"半年前"},
+      {r:"them",t:"",x:"慢一格，你上次说那本《城记》怎么样？"},
+      {r:"me",t:"",x:"还行。前面好看，后面有点水。"},
+      {r:"them",t:"",x:"那我不买了。"},
+      {r:"me",t:"",x:"你等我寄你。"},
+      {r:"them",t:"",x:"邮费到付？"},
+      {r:"me",t:"",x:"你抠死算了。"},
+      {r:"them",t:"",x:"。"},
+      {r:"me",t:"",x:"你学谁不好学屿声。"},
+      {r:"them",t:"",x:"他说话怎么了。"},
+      {r:"me",t:"",x:"老是只发单个句号，跟系统不让发单个标点似的。"},
+      {r:"them",t:"",x:"哈哈哈。"},
+      {r:"them",t:"",x:"他那是懒得打字。"},
+      {r:"sys",x:"五个月前"},
+      {r:"them",t:"",x:"群里新来的那个南枝，你聊过吗？"},
+      {r:"me",t:"",x:"没有。"},
+      {r:"them",t:"",x:"她老找人借书不还。"},
+      {r:"me",t:"",x:"那你别借她。"},
+      {r:"them",t:"",x:"我借了。"},
+      {r:"me",t:"",x:"……"},
+      {r:"them",t:"",x:"行吧，当我没说。"},
+      {r:"sys",x:"三个月前"},
+      {r:"them",t:"",x:"屿声又帮你找书了？"},
+      {r:"me",t:"",x:"嗯。"},
+      {r:"them",t:"",x:"他怎么老帮你找。"},
+      {r:"me",t:"",x:"我怎么知道。"},
+      {r:"them",t:"",x:"你俩是不是聊得挺好。"},
+      {r:"me",t:"",x:"还行。"},
+      {r:"them",t:"",x:"他这人话少，但靠谱。"},
+      {r:"me",t:"",x:"嗯。"},
+      {r:"sys",x:"两个月前"},
+      {r:"them",t:"",x:"你最近怎么老不在群里说话。"},
+      {r:"me",t:"",x:"忙。"},
+      {r:"them",t:"",x:"忙什么。"},
+      {r:"me",t:"",x:"上班。"},
+      {r:"them",t:"",x:"你上班还能看群。"},
+      {r:"me",t:"",x:"不能。"},
+      {r:"them",t:"",x:"那你说什么。"},
+      {r:"me",t:"",x:"。"},
+      {r:"them",t:"",x:"你也学他。"},
+      {r:"sys",x:"一个月前"},
+      {r:"them",t:"",x:"屿声最近怎么老不在？"},
+      {r:"me",t:"",x:"他说忙。"},
+      {r:"them",t:"",x:"忙什么？"},
+      {r:"me",t:"",x:"不知道。他没说。"},
+      {r:"them",t:"",x:"你问问他。"},
+      {r:"me",t:"",x:"你怎么不问。"},
+      {r:"them",t:"",x:"我问了他也不说。"},
+      {r:"sys",x:"当前"},
+      {r:"them",t:"20:31",x:"慢一格，你加一下小雨吧。她哥的事，她可能想找人说说话。"},
+      {r:"me",t:"20:32",x:"好。"},
+      {r:"them",t:"20:32",x:"她联系方式我推你了。"},
+      {r:"them",t:"20:33",x:"对了，葬礼你去不去？给个话，我好统计。"},
+      {r:"them",t:"20:33",x:"要去的私聊我，我拉个小群，地址发群里。"}
+    ],
+    asks:[
+      {id:"K1",q:"你跟他很熟？",replies:[
+        {name:"苔灯",x:"群里认识两三年了。他话不多，但谁求书他都帮。"},
+        {name:"苔灯",x:"他帮我找过一套绝版的地方志，找了快两个月。"},
+        {name:"苔灯",x:"找到也没收钱，就说“正好有”。"},
+        {name:"苔灯",x:"行，不说这些了。"}]},
+      {id:"K2",q:"他最近有没有跟你聊过什么？",replies:[
+        {name:"苔灯",x:"没有。上个月开始就不怎么说话了。"},
+        {name:"苔灯",x:"我以为他忙。"},
+        {name:"苔灯",x:"谁知道是出事了。"},
+        {name:"苔灯",x:"行了，不说了。"}]},
+      {id:"K3",q:"我去。",replies:[
+        {name:"苔灯",x:"好。我拉你进小群。"},
+        {name:"苔灯",x:"地址群里发。"}],unlock:"newgroup"},
+      {id:"K4",needAsked:"K3",q:"他之前说“出趟远门”，你知道去哪吗？",replies:[
+        {name:"苔灯",x:"不知道。他没说。"},
+        {name:"苔灯",x:"他就说“远门”。"},
+        {name:"苔灯",x:"我当时还开玩笑说“你终于舍得离开你那便利店了”。"},
+        {name:"苔灯",x:"他回了个句号。"},
+        {name:"苔灯",x:"你说这人。"}]}
+    ]
+  },
+
+  /* 屿声私聊 · 对方已无法接收消息 */
+  yusheng:{
+    name:"屿声", avatar:"🐈", color:"#5b8def", time:"10/02",
+    preview:"屿声：。", sign:"别麻烦人", dead:true,
+    msgs:[
+      {r:"sys",x:"一个多月前"},
+      {r:"me",t:"",x:"群里说你能找绝版书？"},
+      {r:"them",t:"",x:"找什么。"},
+      {r:"me",t:"",x:"《雪国》旧版，侍桁译的。"},
+      {r:"them",t:"",x:"有。品相一般。"},
+      {r:"me",t:"",x:"多少钱？"},
+      {r:"them",t:"",x:"不要钱。"},
+      {r:"me",t:"",x:"那不行。"},
+      {r:"them",t:"",x:"那你请我喝奶茶。"},
+      {r:"me",t:"",x:"行。"},
+      {r:"them",t:"",x:"。"},
+      {r:"sys",x:"一个月前"},
+      {r:"them",t:"",x:"书找到了。寄你？"},
+      {r:"me",t:"",x:"别寄了，面交吧。正好我也想去趟市集。"},
+      {r:"them",t:"",x:"也行。"},
+      {r:"me",t:"",x:"你什么时候有空？"},
+      {r:"them",t:"",x:"国庆。"},
+      {r:"me",t:"",x:"国庆哪天？"},
+      {r:"them",t:"",x:"二号。市集那天。"},
+      {r:"me",t:"",x:"行。"},
+      {r:"them",t:"",x:"。"},
+      {r:"sys",x:"一个月前 · 深夜"},
+      {r:"me",t:"",x:"你天天凌晨在线，不睡觉？"},
+      {r:"them",t:"",x:"夜班。"},
+      {r:"me",t:"",x:"什么夜班？"},
+      {r:"them",t:"",x:"便利店。"},
+      {r:"me",t:"",x:"累不累？"},
+      {r:"them",t:"",x:"还行。夜里安静。"},
+      {r:"me",t:"",x:"你白天补觉？"},
+      {r:"them",t:"",x:"嗯。"},
+      {r:"me",t:"",x:"那你什么时候看书？"},
+      {r:"them",t:"",x:"上班不忙的时候。"},
+      {r:"me",t:"",x:"上班还能看书？"},
+      {r:"them",t:"",x:"能。凌晨三点没人。"},
+      {r:"me",t:"",x:"三点十七呢？"},
+      {r:"them",t:"",x:"你怎么知道三点十七？"},
+      {r:"me",t:"",x:"你每次都这个点回我。"},
+      {r:"them",t:"",x:"。"},
+      {r:"sys",x:"三周前"},
+      {r:"me",t:"",x:"你上次说的那本《雪国》，扉页写了什么？"},
+      {r:"them",t:"",x:"到了自己看。"},
+      {r:"me",t:"",x:"你就不能直接说。"},
+      {r:"them",t:"",x:"不能。"},
+      {r:"me",t:"",x:"。"},
+      {r:"them",t:"",x:"你学我。"},
+      {r:"me",t:"",x:"我没有。"},
+      {r:"them",t:"",x:"。"},
+      {r:"sys",x:"三周前 · 市集之前"},
+      {r:"me",t:"",x:"市集几点？"},
+      {r:"them",t:"",x:"下午两点。"},
+      {r:"me",t:"",x:"好。"},
+      {r:"them",t:"",x:"嗯。"},
+      {r:"me",t:"",x:"你平时很忙？"},
+      {r:"them",t:"",x:"之后要出趟远门。"},
+      {r:"me",t:"",x:"去哪？"},
+      {r:"them",t:"",x:"。"},
+      {r:"me",t:"",x:"又是句号。"},
+      {r:"them",t:"",x:"。"},
+      {r:"me",t:"",x:"行吧，不问了。"},
+      {r:"sys",x:"两周前"},
+      {r:"me",t:"",x:"在吗？"},
+      {r:"sys",x:"（无回复）"},
+      {r:"sys",x:"一周前"},
+      {r:"me",t:"",x:"你最近很忙？"},
+      {r:"sys",x:"（无回复）"},
+      /* 阶段三 · 更早记录 */
+      {r:"sys",early:true,x:"—— 更早 · 两个月前 ——"},
+      {r:"me",early:true,t:"",x:"群里说你能找绝版书？"},
+      {r:"them",early:true,t:"",x:"找什么。"},
+      {r:"me",early:true,t:"",x:"《雪国》旧版，侍桁译的。"},
+      {r:"them",early:true,t:"",x:"有。品相一般。"},
+      {r:"me",early:true,t:"",x:"多少钱？"},
+      {r:"them",early:true,t:"",x:"不要钱。"},
+      {r:"me",early:true,t:"",x:"那不行。"},
+      {r:"them",early:true,t:"",x:"那你请我喝奶茶。"},
+      {r:"me",early:true,t:"",x:"行。"},
+      {r:"them",early:true,t:"",x:"。"},
+      {r:"sys",early:true,x:"—— 更早 · 一个半月前 ——"},
+      {r:"me",early:true,t:"",x:"你天天凌晨在线，不睡觉？"},
+      {r:"them",early:true,t:"",x:"夜班。"},
+      {r:"me",early:true,t:"",x:"什么夜班？"},
+      {r:"them",early:true,t:"",x:"便利店。"},
+      {r:"me",early:true,t:"",x:"累不累？"},
+      {r:"them",early:true,t:"",x:"还行。夜里安静。"},
+      {r:"me",early:true,t:"",x:"你白天补觉？"},
+      {r:"them",early:true,t:"",x:"嗯。"},
+      {r:"me",early:true,t:"",x:"那你什么时候看书？"},
+      {r:"them",early:true,t:"",x:"上班不忙的时候。"},
+      {r:"me",early:true,t:"",x:"上班还能看书？"},
+      {r:"them",early:true,t:"",x:"能。凌晨三点没人。"},
+      {r:"me",early:true,t:"",x:"三点十七呢？"},
+      {r:"them",early:true,t:"",x:"你怎么知道三点十七？"},
+      {r:"me",early:true,t:"",x:"你每次都这个点回我。"},
+      {r:"them",early:true,t:"",x:"。"},
+      {r:"sys",early:true,x:"—— 更早 · 一个月前 ——"},
+      {r:"me",early:true,t:"",x:"你画的小票画挺好看的。"},
+      {r:"them",early:true,t:"",x:"手边只有小票。"},
+      {r:"me",early:true,t:"",x:"为什么不画纸上？"},
+      {r:"them",early:true,t:"",x:"浪费。"},
+      {r:"me",early:true,t:"",x:"你这人真奇怪。"},
+      {r:"them",early:true,t:"",x:"。"},
+      {r:"me",early:true,t:"",x:"你画的那只猫是你养的？"},
+      {r:"them",early:true,t:"",x:"捡的。"},
+      {r:"me",early:true,t:"",x:"你老说捡的。"},
+      {r:"them",early:true,t:"",x:"就是捡的。"},
+      {r:"sys",early:true,x:"—— 更早 · 一个半月前 ——"},
+      {r:"me",early:true,t:"",x:"你平时写随笔吗？"},
+      {r:"them",early:true,t:"",x:"写。"},
+      {r:"me",early:true,t:"",x:"写什么？"},
+      {r:"them",early:true,t:"",x:"看见什么写什么。"},
+      {r:"me",early:true,t:"",x:"发一段看看。"},
+      {r:"them",early:true,t:"",x:"旧书市集收摊的时候，卖旧地图的老头在数零钱。数了三遍。我站旁边看，他抬头说“小伙子，买不买”。我说买。他笑了。"},
+      {r:"me",early:true,t:"",x:"挺好。"},
+      {r:"them",early:true,t:"",x:"。"},
+      {r:"me",early:true,t:"",x:"你老发句号什么意思。"},
+      {r:"them",early:true,t:"",x:"没什么意思。"},
+      {r:"me",early:true,t:"",x:"。"},
+      {r:"them",early:true,t:"",x:"你学我。"},
+      {r:"me",early:true,t:"",x:"我没有。"},
+      {r:"them",early:true,t:"",x:"。"}
+    ],
+    asks:[]
+  },
+
+
+  /* 晚风私聊 */
+  wanfeng:{
+    name:"晚风", avatar:"晚", color:"#8a76c9", time:"10/04",
+    preview:"晚风：怎么突然就走了呢。", sign:"读完就忘",
+    msgs:[
+      {r:"sys",x:"半年前"},
+      {r:"them",t:"",x:"慢一格，你看过《雪国》吗？"},
+      {r:"me",t:"",x:"看过。"},
+      {r:"them",t:"",x:"好看吗？"},
+      {r:"me",t:"",x:"看人。"},
+      {r:"them",t:"",x:"你这人说话怎么跟屿声似的呀。"},
+      {r:"me",t:"",x:"……"},
+      {r:"them",t:"",x:"他昨天也这么回我。我说好看吗，他说“看人”。"},
+      {r:"sys",x:"五个月前"},
+      {r:"them",t:"",x:"你最近在看什么？"},
+      {r:"me",t:"",x:"一本讲旧书店的。"},
+      {r:"them",t:"",x:"好看吗？"},
+      {r:"me",t:"",x:"还行。"},
+      {r:"them",t:"",x:"寄我寄我。"},
+      {r:"me",t:"",x:"你等我看完。"},
+      {r:"them",t:"",x:"你看书真慢。"},
+      {r:"me",t:"",x:"。"},
+      {r:"them",t:"",x:"你也学他呀。"},
+      {r:"sys",x:"四个月前"},
+      {r:"them",t:"",x:"我昨天写了一小段，你看看？"},
+      {r:"me",t:"",x:"发。"},
+      {r:"them",t:"",x:"就是写旧书店关门那一下。"},
+      {r:"them",t:"",x:"“卷帘门拉下来的时候，最后那道光从书脊上滑过去，像有人拿手指头摸了一遍。”"},
+      {r:"me",t:"",x:"挺好。"},
+      {r:"them",t:"",x:"真的吗？"},
+      {r:"me",t:"",x:"嗯。"},
+      {r:"them",t:"",x:"屿声也说挺好。"},
+      {r:"me",t:"",x:"他怎么说。"},
+      {r:"them",t:"",x:"他说“光那段可以”。"},
+      {r:"me",t:"",x:"他要求高。"},
+      {r:"them",t:"",x:"可不是嘛。"},
+      {r:"sys",x:"三个月前"},
+      {r:"them",t:"",x:"屿声给你寄书了吗？"},
+      {r:"me",t:"",x:"寄了。"},
+      {r:"them",t:"",x:"他也给我寄了。"},
+      {r:"me",t:"",x:"他给谁都寄。"},
+      {r:"them",t:"",x:"他好像挺喜欢寄书的。"},
+      {r:"me",t:"",x:"嗯。"},
+      {r:"sys",x:"两个月前"},
+      {r:"them",t:"",x:"群里那个青豆你聊过吗？"},
+      {r:"me",t:"",x:"没有。"},
+      {r:"them",t:"",x:"她好像也喜欢旧诗集。"},
+      {r:"me",t:"",x:"嗯。"},
+      {r:"them",t:"",x:"你能不能多说两个字呀。"},
+      {r:"me",t:"",x:"不能。"},
+      {r:"them",t:"",x:"。"},
+      {r:"sys",x:"当前"},
+      {r:"them",t:"20:41",x:"慢一格，你说屿声到底怎么了呀。"},
+      {r:"them",t:"20:41",x:"他上个月还给我寄了书，说好的下个月再寄一本。"},
+      {r:"them",t:"20:42",x:"怎么突然就走了呢。"}
+    ],
+    asks:[
+      {id:"W1",q:"我也不知道。",replies:[
+        {name:"晚风",x:"他妹妹只说了“走了”，别的什么都没说。"},
+        {name:"晚风",x:"我也不敢多问。"}]},
+      {id:"W2",q:"他经常给人寄书？",unlock:"g4hint",replies:[
+        {name:"晚风",x:"群里每个人都收到过呀。他寄的书里都夹一张小票画，画的东西不一样。给我画的是路灯下的伞。"}]},
+      {id:"W3",q:"你觉得他是什么样的人？",replies:[
+        {name:"晚风",x:"说话短，但每句都在点上。"},
+        {name:"晚风",x:"他帮人找书特别认真，绝版书他能翻好几天。找到了也不收钱，就说“正好有”。"},
+        {name:"晚风",x:"他就是不太会麻烦别人。"}]},
+      {id:"W4",q:"他有没有提过家里的事？",replies:[
+        {name:"晚风",x:"提过一次。说他有个妹妹。"},
+        {name:"晚风",x:"还说“我妹想看雪，漠河太贵了”。我当时说那你去北安呀，他说“嗯，在看”。"}]},
+      {id:"W5",q:"他最近有没有跟你说过什么？",replies:[
+        {name:"晚风",x:"没有。上个月开始就不怎么冒泡了。"},
+        {name:"晚风",x:"我也忙，没顾上问他。"},
+        {name:"晚风",x:"现在想想，应该多问一句的。"}]},
+      {id:"W6",q:"葬礼你去吗？",replies:[
+        {name:"晚风",x:"去呀。苔灯拉群了，你进了吗？"}]}
+    ]
+  },
+
+  /* 纸飞机私聊 */
+  zhifeiji:{
+    name:"纸飞机", avatar:"飞", color:"#3e9e8e", time:"10/04",
+    preview:"纸飞机：说没就没了。", sign:"旧书换旧书",
+    msgs:[
+      {r:"sys",x:"半年前"},
+      {r:"them",t:"",x:"慢一格，你上次说那本旧书在哪买的？"},
+      {r:"me",t:"",x:"旧书市集。"},
+      {r:"them",t:"",x:"下次一起去？"},
+      {r:"me",t:"",x:"行。"},
+      {r:"them",t:"",x:"叫上屿声。"},
+      {r:"me",t:"",x:"他好像不去市集。"},
+      {r:"them",t:"",x:"他怎么老不去。"},
+      {r:"me",t:"",x:"不知道。"},
+      {r:"sys",x:"四个月前"},
+      {r:"them",t:"",x:"你市集去了吗？"},
+      {r:"me",t:"",x:"去了。"},
+      {r:"them",t:"",x:"买到什么了？"},
+      {r:"me",t:"",x:"一本旧地图册。"},
+      {r:"them",t:"",x:"多少钱？"},
+      {r:"me",t:"",x:"二十。"},
+      {r:"them",t:"",x:"便宜。我跟你说，上次我买一本薄薄的册子，花了五十。"},
+      {r:"me",t:"",x:"你被坑了。"},
+      {r:"them",t:"",x:"我也觉得。"},
+      {r:"sys",x:"三个月前"},
+      {r:"them",t:"",x:"我跟你说个事。"},
+      {r:"me",t:"",x:"说。"},
+      {r:"them",t:"",x:"屿声帮南枝找了一本书，南枝到现在没还。"},
+      {r:"me",t:"",x:"南枝就那样。"},
+      {r:"them",t:"",x:"他也不催。"},
+      {r:"me",t:"",x:"他那人就那样。"},
+      {r:"them",t:"",x:"真的，换我早催了。"},
+      {r:"sys",x:"两个月前"},
+      {r:"them",t:"",x:"你说屿声是不是身体不好。"},
+      {r:"me",t:"",x:"不知道。"},
+      {r:"them",t:"",x:"他上个月帮旧船票找地方志，找了两个月。我问他累不累，他说“不累”。"},
+      {r:"me",t:"",x:"他都说“没事”。"},
+      {r:"them",t:"",x:"反正我问他什么他都说“没事”。"},
+      {r:"me",t:"",x:"那就没事。"},
+      {r:"them",t:"",x:"行吧。"},
+      {r:"sys",x:"当前"},
+      {r:"them",t:"20:45",x:"慢一格，屿声的事你听说了？"},
+      {r:"me",t:"20:45",x:"听说了。"},
+      {r:"them",t:"20:45",x:"我到现在都不敢信。"},
+      {r:"them",t:"20:46",x:"上个月他还帮南枝找书呢。"},
+      {r:"them",t:"20:46",x:"说没就没了。"}
+    ],
+    asks:[
+      {id:"P1",q:"他有没有跟你说过什么？",replies:[
+        {name:"纸飞机",x:"他说他攒钱。我问攒钱干嘛，他说“办点事”。"},
+        {name:"纸飞机",x:"我问什么事，他说“好事”。"},
+        {name:"纸飞机",x:"我跟你说，我当时就觉得怪。"},
+        {name:"纸飞机",x:"但他不说，我也没追问。"}]},
+      {id:"P2",q:"他后巷那两只猫是怎么回事？",unlock:"g4hint",replies:[
+        {name:"纸飞机",x:"他跟我提过。一只老橘猫叫老陈，一只小的叫小票。"},
+        {name:"纸飞机",x:"他说房东不让养，就偷偷养在后巷。"},
+        {name:"纸飞机",x:"他每天定闹钟喂它们。我笑他比养孩子还细，他说“你不懂，猫记时间”。"},
+        {name:"纸飞机",x:"真的，我头一回见有人给猫定闹钟的。"}]},
+      {id:"P3",q:"你跟他聊得多吗？",replies:[
+        {name:"纸飞机",x:"不多。"},
+        {name:"纸飞机",x:"他话少，我话多，聊不到一块去。"},
+        {name:"纸飞机",x:"但他在群里特别靠谱。谁求书他都回。"},
+        {name:"纸飞机",x:"我跟你说，这种人现在少了。"}]}
+    ]
+  },
+
+  /* 青豆私聊 */
+  qingdou:{
+    name:"青豆", avatar:"豆", color:"#8fa85a", time:"10/04",
+    preview:"青豆：不好意思麻烦你了。", sign:"慢慢看",
+    msgs:[
+      {r:"sys",x:"三个月前"},
+      {r:"them",t:"",x:"慢一格，你上次在群里说的那本诗集叫什么？"},
+      {r:"me",t:"",x:"《二十首情诗》。"},
+      {r:"them",t:"",x:"好看吗？"},
+      {r:"me",t:"",x:"看人。"},
+      {r:"them",t:"",x:"你跟屿声说话真像。"},
+      {r:"me",t:"",x:"。"},
+      {r:"them",t:"",x:"他也说“看人”。"},
+      {r:"them",t:"",x:"其实我后来买了，还没看完。"},
+      {r:"sys",x:"两个月前"},
+      {r:"them",t:"",x:"我昨天试着写了一段，你帮我看看？"},
+      {r:"me",t:"",x:"发。"},
+      {r:"them",t:"",x:"写下雨的。"},
+      {r:"them",t:"",x:"“雨打在旧书摊的塑料布上，老板也不收，就让它淋着。他说书淋了才有人买，因为看着可怜。”"},
+      {r:"me",t:"",x:"挺好。"},
+      {r:"them",t:"",x:"真的吗？"},
+      {r:"me",t:"",x:"嗯。"},
+      {r:"them",t:"",x:"那个……屿声也说好。"},
+      {r:"me",t:"",x:"他怎么说的。"},
+      {r:"them",t:"",x:"他说“结尾可以”。"},
+      {r:"me",t:"",x:"他要求高。"},
+      {r:"them",t:"",x:"嗯。"},
+      {r:"sys",x:"当前"},
+      {r:"them",t:"20:52",x:"慢一格，屿声也给你寄书了吧？"},
+      {r:"me",t:"20:52",x:"寄了。"},
+      {r:"them",t:"20:53",x:"他寄给我的那本我还没看完。"},
+      {r:"me",t:"20:53",x:"慢慢看。"},
+      {r:"them",t:"20:53",x:"嗯。"},
+      {r:"them",t:"20:54",x:"他走了。"},
+      {r:"me",t:"20:54",x:"……"},
+      {r:"them",t:"20:54",x:"我后天出差，去不了葬礼。你帮我带句话吧。"},
+      {r:"me",t:"20:55",x:"什么话？"},
+      {r:"them",t:"20:55",x:"就说青豆谢谢他的书。"},
+      {r:"me",t:"20:55",x:"好。"},
+      {r:"them",t:"20:56",x:"那个……谢谢你。"},
+      {r:"them",t:"20:56",x:"不好意思麻烦你了。"}
+    ],
+    asks:[
+      {id:"Q1",q:"他寄给你的什么书？",replies:[
+        {name:"青豆",x:"一本旧诗集。扉页写了字。"},
+        {name:"青豆",x:"他写字特别好看。"},
+        {name:"青豆",x:"他写的是“慢慢看，不急”。"},
+        {name:"青豆",x:"其实我挺不好意思的，他寄了书，我连句谢谢都没好好说。"}]},
+      {id:"Q2",q:"你跟他聊得多吗？",replies:[
+        {name:"青豆",x:"不多。他话少。"},
+        {name:"青豆",x:"但每次寄书都会写一句话。"},
+        {name:"青豆",x:"不是那种客套话。"},
+        {name:"青豆",x:"是看完书才写得出来的那种。"}]}
+    ]
+  },
+
+  /* 旧船票私聊 */
+  jiuchuanpiao:{
+    name:"旧船票", avatar:"票", color:"#8b6fa8", time:"10/04",
+    preview:"旧船票：麻烦你了。", sign:"书比人长久",
+    msgs:[
+      {r:"sys",x:"五个月前"},
+      {r:"them",t:"",x:"慢一格，听说屿声帮你找了本《雪国》？"},
+      {r:"me",t:"",x:"嗯。"},
+      {r:"them",t:"",x:"他真厉害。我找一套地方志找了好几年没找到。"},
+      {r:"me",t:"",x:"你问他。"},
+      {r:"them",t:"",x:"我问了。他说帮我找找。"},
+      {r:"me",t:"",x:"那应该能找到。"},
+      {r:"them",t:"",x:"你怎么知道。"},
+      {r:"me",t:"",x:"他找书没失手过。"},
+      {r:"them",t:"",x:"那倒是。"},
+      {r:"them",t:"",x:"这孩子做事踏实。"},
+      {r:"sys",x:"三个月前"},
+      {r:"them",t:"",x:"慢一格，我写了一小段随笔，你帮我看看？"},
+      {r:"me",t:"",x:"发。"},
+      {r:"them",t:"",x:"写临水镇旧码头的。"},
+      {r:"them",t:"",x:"“码头拆了以后，船工老周把缆桩搬回家，说留着拴狗。其实他没养狗。”"},
+      {r:"me",t:"",x:"挺好。"},
+      {r:"them",t:"",x:"屿声也说好。"},
+      {r:"me",t:"",x:"他怎么说的。"},
+      {r:"them",t:"",x:"他说“老周后来养了”。"},
+      {r:"me",t:"",x:"他怎么知道。"},
+      {r:"them",t:"",x:"他说他认识老周。"},
+      {r:"me",t:"",x:"……"},
+      {r:"them",t:"",x:"这孩子什么都闷在心里。"},
+      {r:"sys",x:"当前"},
+      {r:"them",t:"21:02",x:"慢一格，你去葬礼吗？"},
+      {r:"me",t:"21:02",x:"去。"},
+      {r:"them",t:"21:03",x:"我后天出差，去不了。"},
+      {r:"them",t:"21:03",x:"你帮我跟苔灯说一声，让他替我送个花圈。钱我转他。"},
+      {r:"me",t:"21:03",x:"好。"},
+      {r:"them",t:"21:04",x:"屿声帮我找过那套地方志，我一直没好好谢他。"},
+      {r:"them",t:"21:04",x:"现在没机会了。"},
+      {r:"them",t:"21:04",x:"麻烦你了。"}
+    ],
+    asks:[
+      {id:"S1",q:"他帮你找的什么书？",replies:[
+        {name:"旧船票",x:"一套地方志。我找了好几年。"},
+        {name:"旧船票",x:"他找了两个月，找到也没收钱。"},
+        {name:"旧船票",x:"我说请他吃饭，他说“不用”。"},
+        {name:"旧船票",x:"这孩子，太客气了。"}]},
+      {id:"S2",q:"他这人是不是一直这样？",replies:[
+        {name:"旧船票",x:"一直这样。"},
+        {name:"旧船票",x:"帮人忙像做贼，生怕别人知道。"},
+        {name:"旧船票",x:"我活这么大岁数，没见过这样的年轻人。"},
+        {name:"旧船票",x:"可惜了。"}]}
+    ]
+  },
+
+  /* 南枝私聊 */
+  nanzhi:{
+    name:"南枝", avatar:"枝", color:"#d9788a", time:"10/04",
+    preview:"南枝：哎，早知道我早点看了。", sign:"只借不还",
+    msgs:[
+      {r:"sys",x:"四个月前"},
+      {r:"them",t:"",x:"慢一格，听说你有《城记》？"},
+      {r:"me",t:"",x:"有。"},
+      {r:"them",t:"",x:"借我看看？"},
+      {r:"me",t:"",x:"你问苔灯。"},
+      {r:"them",t:"",x:"苔灯说找你。"},
+      {r:"me",t:"",x:"那你找他。"},
+      {r:"them",t:"",x:"……"},
+      {r:"them",t:"",x:"小气。"},
+      {r:"sys",x:"三个月前"},
+      {r:"them",t:"",x:"哎，慢一格，你说我写随笔是不是特没劲。"},
+      {r:"me",t:"",x:"怎么了。"},
+      {r:"them",t:"",x:"我写了段，屿声说“还行”。"},
+      {r:"me",t:"",x:"他很少说不行。"},
+      {r:"them",t:"",x:"真的？"},
+      {r:"me",t:"",x:"嗯。"},
+      {r:"them",t:"",x:"那我再写写。"},
+      {r:"them",t:"",x:"其实我写的是旧书摊那只猫。"},
+      {r:"them",t:"",x:"“那猫老趴在《辞海》上，谁翻书它都不动，就换一只爪子。”"},
+      {r:"me",t:"",x:"挺好。"},
+      {r:"them",t:"",x:"屿声也这么说。"},
+      {r:"me",t:"",x:"他还说什么。"},
+      {r:"them",t:"",x:"他还说“猫比人懂书”。"},
+      {r:"sys",x:"当前"},
+      {r:"them",t:"21:10",x:"慢一格，你去葬礼吗？"},
+      {r:"me",t:"21:10",x:"去。"},
+      {r:"them",t:"21:11",x:"我后天有事，去不了。"},
+      {r:"them",t:"21:11",x:"你帮我跟小雨说一声，屿声借我的书我还没还。"},
+      {r:"me",t:"21:11",x:"什么书？"},
+      {r:"them",t:"21:11",x:"一本《雪国》。他说不用急着还。"},
+      {r:"them",t:"21:12",x:"现在还不回去了。"},
+      {r:"them",t:"21:12",x:"早知道上个月就还了。哎。"}
+    ],
+    asks:[
+      {id:"N1",q:"他借你的《雪国》？",replies:[
+        {name:"南枝",x:"嗯。他说他有两本，借我一本。"},
+        {name:"南枝",x:"他人挺好的。"},
+        {name:"南枝",x:"我老借书不还，他也不催。"},
+        {name:"南枝",x:"就偶尔问一句“看完了吗”。"},
+        {name:"南枝",x:"哎，早知道我早点看了。"}]},
+      {id:"N2",q:"你跟他聊得多吗？",replies:[
+        {name:"南枝",x:"不多。"},
+        {name:"南枝",x:"但每次群里有人求书，他第一个回。"},
+        {name:"南枝",x:"他好像什么书都能找到。"},
+        {name:"南枝",x:"我问他怎么找的，他说“瞎找”。"},
+        {name:"南枝",x:"反正我不信。"}]}
+    ]
+  },
+
+  /* 阶段一末尾 · 小群「屿声的事」 */
+  xiaogroup:{
+    name:"屿声的事", avatar:"事", color:"#6b6f8a", time:"10/04",
+    preview:"小雨：他跟我说过。他说“群里那帮人，比现实里的强”。",
+    members:["苔灯","晚风","纸飞机","慢一格","小雨"],
+    locked:true,
+    msgs:[
+      {r:"sys",x:"屿声的事 · 5人"},
+      {r:"them",name:"苔灯",t:"21:20",x:"人都到齐了。后天下午两点，临水镇旧礼堂。"},
+      {r:"them",name:"晚风",t:"21:21",x:"我坐高铁过去，大概一点到。有人一起吗？"},
+      {r:"them",name:"纸飞机",t:"21:21",x:"我开车，顺路的可以捎。"},
+      {r:"them",name:"晚风",t:"21:22",x:"那纸飞机你捎我吧。"},
+      {r:"them",name:"纸飞机",t:"21:22",x:"行。"},
+      {r:"them",name:"小雨",t:"21:23",x:"谢谢你们来。我哥要是知道群里有人来，肯定高兴。"},
+      {r:"them",name:"小雨",t:"21:23",x:"他总说群里人都好。"},
+      {r:"them",name:"苔灯",t:"21:24",x:"他从来没说过。"},
+      {r:"them",name:"小雨",t:"21:24",x:"他跟我说过。他说“群里那帮人，比现实里的强”。"},
+      {r:"them",name:"晚风",t:"21:25",x:"……"},
+      {r:"them",name:"纸飞机",t:"21:25",x:"他真这么说的？"},
+      {r:"them",name:"小雨",t:"21:25",x:"嗯。他说“他们不问东问西，不打听你挣多少钱，不催你结婚。就聊书，聊画，挺好”。"},
+      {r:"them",name:"苔灯",t:"21:26",x:"行了，别说了。后天见。"}
+    ],
+    asks:[
+      {id:"F1",q:"他论坛上还发过什么？",replies:[
+        {name:"苔灯",x:"写作版发短句，画画版发小票画。"},
+        {name:"苔灯",x:"他画了一套雪景线稿，一直没上色。"},
+        {name:"晚风",x:"他画画特别快，几笔就勾出个形状。"},
+        {name:"纸飞机",x:"他写字也短，一句就完。"}]},
+      {id:"F2",q:"他最近有没有跟你们说过什么？",replies:[
+        {name:"苔灯",x:"没有。上个月开始就不怎么冒泡了。"},
+        {name:"晚风",x:"我也忙，没顾上问他。"},
+        {name:"纸飞机",x:"他最后一条消息是九月十几号，说“最近忙”。"},
+        {name:"小雨",x:"他在家也这样。什么都不说。"}]},
+      {id:"F3",q:"他有没有提过身体的事？",needSub:1,replies:[
+        {name:"苔灯",x:"没有。"},
+        {name:"晚风",x:"没有。"},
+        {name:"纸飞机",x:"没有。"},
+        {name:"小雨",x:"……你们先来吧。来了再说。"}]},
+      {id:"F4",q:"他攒钱干什么？",needSub:1,replies:[
+        {name:"小雨",x:"他没说。"},
+        {name:"小雨",x:"我以为他攒钱娶媳妇。"},
+        {name:"晚风",x:"他帮人找书从来不收钱，自己倒挺省的。"},
+        {name:"纸飞机",x:"他吃饭净是临期饭团。"}]},
+      {id:"F5",q:"他便利店后巷那两只猫怎么办？",needSub:1,replies:[
+        {name:"小雨",x:"我带走。我跟我妈说了，我妈说“放阳台”。"},
+        {name:"纸飞机",x:"他要是知道他妈同意养猫，肯定高兴。"},
+        {name:"小雨",x:"我妈不知道是他的猫。我就说“朋友的”。"},
+        {name:"晚风",x:"……"}]},
+      {id:"F6",q:"他有没有跟你们说过家里的事？",needSub:1,replies:[
+        {name:"苔灯",x:"没有。"},
+        {name:"晚风",x:"他就说过有个妹妹。"},
+        {name:"纸飞机",x:"他说他奶奶走了以后，就一个人。"},
+        {name:"小雨",x:"他奶奶是我爸那边的。我妈不太喜欢他。"},
+        {name:"小雨",x:"他从来不抱怨。"}]}
+    ]
+  },
+
+  /* 阶段三 · 小雨私聊 */
+  xiaoyu:{
+    name:"小雨", avatar:"雨", color:"#c47a9b", time:"10/06",
+    preview:"小雨：他所有东西都跟3:17有关。",
+    locked:true,
+    msgs:[
+      {r:"sys",x:"好友申请通过后"},
+      {r:"them",t:"",x:"你是慢一格吗？"},
+      {r:"them",t:"",x:"我哥手机里最近联系最多的人是你。他提过你。"},
+      {r:"them",t:"",x:"葬礼完了。我哥的东西我收拾了一下。"},
+      {r:"them",t:"",x:"他有个铁盒，里面东西好像是给你们的。"},
+      {r:"them",t:"",x:"你什么时候来拿？"}
+    ],
+    asks:[
+      {id:"X1",q:"节哀。",replies:[
+        {name:"小雨",x:"谢谢。"},
+        {name:"小雨",x:"其实我到现在都没缓过来。"}]},
+      {id:"X2",q:"你哥……到底发生了什么？",replies:[
+        {name:"小雨",x:"夜里心律失常。"},
+        {name:"小雨",x:"他心脏有问题，先天性的。"},
+        {name:"小雨",x:"本来国庆后要做手术。"},
+        {name:"小雨",x:"他没等到。"}]},
+      {id:"X3",q:"他走前有没有说什么？",replies:[
+        {name:"小雨",x:"他走那天晚上，后巷猫碗里还有半包猫粮。他蹲下来摸它们的头，说“明天去医院，别怕”。"},
+        {name:"小雨",x:"然后他上楼，吃了两口饭团，躺下。夜里心律失常，没再起来。"},
+        {name:"小雨",x:"两天后房东发现他。门没锁，灯还亮着。手机屏幕停在排班表上。"}]},
+      {id:"X4",q:"他请假去办什么事？",replies:[
+        {name:"小雨",x:"他走前一个星期突然请假三天，说去办点事。我问他什么事，他说“好事”。"},
+        {name:"小雨",x:"他从来没请过假，发烧三十九度都来。店长骂他，他就笑，说“刘姐，我没事”。"}]},
+      {id:"X5",q:"他有没有提过要带你去哪？",replies:[
+        {name:"小雨",x:"他说等哥好了，带你去见一个人。我问谁，他不说，就笑。"},
+        {name:"小雨",x:"他很少笑。"}]},
+      {id:"X6",q:"他平时对你怎么样？",unlock:"photo_transfer",replies:[
+        {name:"小雨",x:"每月5号给我转500，备注从“买资料”变成“别告诉你妈”。"},
+        {name:"小雨",x:"他还每月20号给临水镇夕阳红养老院转200，备注“周奶”。"},
+        {name:"我",x:"周奶是谁？"},
+        {name:"小雨",x:"我奶奶的老姐妹。奶奶走前让我哥替她看两眼。他转了两年，没跟任何人提过。"}]},
+      {id:"X7",q:"他还有什么瞒着家里的事？",unlock:"photo_envelope",replies:[
+        {name:"小雨",x:"他死前三天，我同学林小满来后巷找他。"},
+        {name:"小雨",x:"他给了她一个信封，里面是500块钱和一张纸条：“别告诉你妈，也别告诉小雨。哥最近忙。”"},
+        {name:"小雨",x:"林小满到现在都不知道钱是我哥给的。她以为是我。"}]},
+      {id:"X8",q:"他养了两只猫？",unlock:"photo_alley",replies:[
+        {name:"小雨",x:"老陈是我奶奶捡的猫。我哥不能养，房东不让，就偷偷养在后巷。"},
+        {name:"小雨",x:"老陈生了小猫，他留了一只，叫小票。"},
+        {name:"小雨",x:"他每天3:17给老陈喂药，3:20给小票喂半包猫粮。两个闹钟，雷打不动。"},
+        {name:"小雨",x:"我笑他比养孩子还细，他说“你不懂，猫记时间”。"}]},
+      {id:"X9",q:"铁盒里有什么？",unlock:"photo_box",replies:[
+        {name:"小雨",x:"两张火车票，一张画，一个名片，一部旧手机。"},
+        {name:"小雨",x:"旧手机密码我不知道。你试试？"},
+        {name:"小雨",x:"他所有东西都跟3:17有关。你试试0317。"}]}
+    ]
+  }
+};
+
+
+/* ---------- 数据：纪念文拼图（五段，含干扰项） ----------
+   每段 blanks 是有 ____ 空位的文本，options 为选项池（含干扰项），
+   answer 为按空位顺序的正确选项 id。 */
+const PUZZLES = [
+  {
+    id:"p1",
+    lead:"",
+    text:"我认识的屿声，是屏幕那头一个总在____上线的人。他说话____。他给我寄过____，扉页写着____。他约我____见面，说之后要____。",
+    options:[
+      {id:"o1",x:"凌晨",w:"凌晨"},
+      {id:"o2",x:"很短",w:"很短"},
+      {id:"o3",x:"一本《雪国》",w:"雪国"},
+      {id:"o4",x:"“等真看过雪，再一起读”",w:"等真看过雪"},
+      {id:"o5",x:"十月二号旧书市集",w:"旧书市集"},
+      {id:"o6",x:"出趟远门",w:"出趟远门"},
+      {id:"o7",x:"下午两点",w:"下午两点"},
+      {id:"o8",x:"临水镇",w:"临水镇"},
+      {id:"o9",x:"北安",w:"北安"},
+      {id:"o10",x:"便利店的夜班",w:"便利店"},
+      {id:"o11",x:"“最近忙”",w:"最近忙"},
+      {id:"o12",x:"旧地图册",w:"旧地图册"},
+      {id:"o13",x:"随笔",w:"随笔"},
+      {id:"o14",x:"《二十首情诗》",w:"二十首情诗"},
+      {id:"o15",x:"《城记》",w:"城记"},
+      {id:"o16",x:"老陈和小票",w:"老陈"},
+      {id:"o17",x:"“看人”",w:"看人"},
+      {id:"o18",x:"单个句号",w:"单个句号"}
+    ],
+    answer:["o1","o2","o3","o4","o5","o6"]
+  },
+  {
+    id:"p2",
+    lead:"",
+    text:"我去了他的葬礼，在____。他叫____。群里人送了一个花圈，挽联上写着____。他最近一个月不怎么冒泡，最后一条消息说____。论坛上他的账号变成了____，最后一帖写着____。",
+    options:[
+      {id:"o1",x:"临水镇旧礼堂",w:"临水镇"},
+      {id:"o2",x:"陈屿",w:"陈屿"},
+      {id:"o3",x:"书比人长久",w:"书比人长久"},
+      {id:"o4",x:"最近忙",w:"最近忙"},
+      {id:"o5",x:"纪念账号",w:"纪念账号"},
+      {id:"o6",x:"最近忙，回头聊",w:"回头聊"},
+      {id:"o7",x:"旧书市集",w:"旧书市集"},
+      {id:"o8",x:"三点十七",w:"三点十七"},
+      {id:"o9",x:"别麻烦人",w:"别麻烦人"},
+      {id:"o10",x:"等真看过雪再上色",w:"上色"},
+      {id:"o11",x:"关东煮的汤",w:"关东煮"},
+      {id:"o12",x:"临期饭团",w:"临期饭团"},
+      {id:"o13",x:"便利店后巷",w:"后巷"},
+      {id:"o14",x:"老陈和小票",w:"老陈"},
+      {id:"o15",x:"路灯下的伞",w:"路灯"}
+    ],
+    answer:["o1","o2","o3","o4","o5","o6"]
+  },
+  {
+    id:"p3",
+    lead:"",
+    text:"更早的聊天里，他在____上班。他总在____看书。他画小票画，是因为____。他在论坛写过____。他养了两只猫，叫____。他写随笔的习惯是____。",
+    options:[
+      {id:"o1",x:"便利店",w:"便利店"},
+      {id:"o2",x:"凌晨三点",w:"凌晨三点"},
+      {id:"o3",x:"手边只有小票，画纸上浪费",w:"浪费"},
+      {id:"o4",x:"旧书市集老头数零钱",w:"数零钱"},
+      {id:"o5",x:"老陈和小票",w:"老陈"},
+      {id:"o6",x:"看见什么写什么",w:"看见什么写什么"},
+      {id:"o7",x:"旧书市集",w:"旧书市集"},
+      {id:"o8",x:"临水镇",w:"临水镇"},
+      {id:"o9",x:"北安",w:"北安"},
+      {id:"o10",x:"路灯下的伞",w:"路灯"},
+      {id:"o11",x:"窗台上的书",w:"窗台"},
+      {id:"o12",x:"后巷的猫碗",w:"猫碗"},
+      {id:"o13",x:"旧地图册",w:"旧地图册"},
+      {id:"o14",x:"随笔",w:"随笔"},
+      {id:"o15",x:"二十首情诗",w:"二十首情诗"},
+      {id:"o16",x:"城记",w:"城记"}
+    ],
+    answer:["o1","o2","o3","o4","o5","o6"]
+  },
+  {
+    id:"p4",
+    lead:"",
+    text:"葬礼后小雨告诉我，他是在____走的。他本来____要做手术。他每月给小雨____，给养老院周奶奶____，还资助小雨同学____。他偷偷养了两只猫，叫____。他每天____给猫喂药。",
+    options:[
+      {id:"o1",x:"夜里",w:"夜里"},
+      {id:"o2",x:"国庆后",w:"国庆后"},
+      {id:"o3",x:"500",w:"500"},
+      {id:"o4",x:"200",w:"200"},
+      {id:"o5",x:"林小满",w:"林小满"},
+      {id:"o6",x:"老陈和小票",w:"老陈"},
+      {id:"o7",x:"凌晨3:17和3:20",w:"3:17"},
+      {id:"o8",x:"临水镇旧礼堂",w:"临水镇"},
+      {id:"o9",x:"便利店",w:"便利店"},
+      {id:"o10",x:"北安",w:"北安"},
+      {id:"o11",x:"旧书市集",w:"旧书市集"},
+      {id:"o12",x:"店长刘姐",w:"刘姐"},
+      {id:"o13",x:"临期饭团",w:"临期饭团"},
+      {id:"o14",x:"随笔",w:"随笔"},
+      {id:"o15",x:"路灯下的伞",w:"路灯"},
+      {id:"o16",x:"窗台上的书",w:"窗台"}
+    ],
+    answer:["o1","o2","o3","o4","o5","o6","o7"]
+  },
+  {
+    id:"p5",
+    lead:"",
+    text:"铁盒里有两张去____的火车票，一张写____，一张写____。他画了____，写“____”。旧手机密码是____。草稿箱里有一条没发出去的消息，收件人是____。他给猫定了____个闹钟。",
+    options:[
+      {id:"o1",x:"北安",w:"北安"},
+      {id:"o2",x:"小雨",w:"小雨"},
+      {id:"o3",x:"慢一格",w:"慢一格"},
+      {id:"o4",x:"雪地里三个人一只猫",w:"雪地里三个人"},
+      {id:"o5",x:"第一次见面，在雪地",w:"第一次见面"},
+      {id:"o6",x:"0317",w:"0317"},
+      {id:"o8",x:"两",w:"闹钟"},
+      {id:"o9",x:"漠河",w:"漠河"},
+      {id:"o10",x:"临水镇",w:"临水镇"},
+      {id:"o11",x:"苔灯",w:"苔灯"},
+      {id:"o12",x:"晚风",w:"晚风"},
+      {id:"o13",x:"纸飞机",w:"纸飞机"},
+      {id:"o14",x:"十月二号",w:"十月二号"},
+      {id:"o15",x:"十月三号",w:"十月三号"},
+      {id:"o16",x:"下午两点",w:"下午两点"},
+      {id:"o17",x:"三个",w:"三个"},
+      {id:"o18",x:"一个",w:"一个"},
+      {id:"o19",x:"四个",w:"四个"},
+      {id:"o20",x:"雪景线稿",w:"雪景线稿"},
+      {id:"o21",x:"小票画",w:"小票画"},
+      {id:"o22",x:"旧地图册",w:"旧地图册"}
+    ],
+    answer:["o1","o2","o3","o4","o5","o6","o3","o8"]
+  }
+];
+
+/* ---------- 数据：推理合成配方 ----------
+   有些答案词不在聊天里直接出现，需玩家用已记录的线索词推理得出。
+   pid+target 定位一个空；needClue 是必须先记录的线索词；
+   quiz 是小推理题（question + 选项 options + 正确项 answerText）。 */
+const SYNTH_RECIPES = [
+  {
+    pid:"p1", target:"很短", needClue:"单个句号",
+    intro:"你记下了「单个句号」。把它和屿声的说话方式连起来想想……",
+    question:"屿声回消息总只有一个「。」，一个字都不肯多打。这说明他说话……",
+    options:["很短","很慢","很客气","很啰嗦"], answerText:"很短",
+    ok:"对。他说话很短——这个词我帮你记下了。",
+    wrong:"再想想：一个句号都舍不得多打的人，话会长吗？"
+  }
+];
+
+/* ---------- 数据：分级提示（导航式，逐级缩小） ----------
+   每个缺词两级：[大方向(去哪个板块), 缩小(具体位置)]。
+   第 1 级默认可见；点「再缩小一点」显示第 2 级；最后一步给跳转按钮。
+   key 用答案词 w。合成词（如"很短"）最后走推理。 */
+const HINTS = {
+  "凌晨":   ["去「信息」里翻聊天。","看屿声的对话，他总在夜里很晚上线。"],
+  "很短":   ["从他说话的方式想起——线索不在正文里。","去「信息」里问苔灯，找那句只有一个标点的话。"],
+  "雪国":   ["去「信息」里翻聊天。","看屿声发来的那本书。"],
+  "等真看过雪":["去「相册」里翻。","看他寄来的那本书扉页的照片。"],
+  "旧书市集":["去「信息」里翻聊天。","看屿声说的见面地点和日子。"],
+  "出趟远门":["去「信息」里翻聊天。","看屿声说要离开一阵的那句。"],
+  "临水镇": ["去「信息」里翻聊天。","看旧船票的消息，或问小雨。"],
+  "陈屿":   ["去「相册」里翻。","看葬礼那张黑白照片。"],
+  "书比人长久":["去「相册」里翻。","看花圈那张照片的挽联。"],
+  "最近忙": ["去「信息」里翻聊天。","看屿声最后一条消息。"],
+  "纪念账号":["去「浏览器」里搜。","搜他的账号，看纪念帖的系统提示。"],
+  "回头聊": ["去「浏览器」里搜。","看纪念帖里他最后一帖。"],
+  "便利店": ["去「信息」里翻聊天。","看屿声说他上夜班的那段。"],
+  "凌晨三点":["去「信息」里翻聊天。","看屿声说他看书的钟点。"],
+  "浪费":   ["去「信息」里翻聊天。","看屿声解释为什么不画在纸上。"],
+  "数零钱": ["去「信息」里翻聊天。","看屿声说他在旧书市集见到的人。"],
+  "老陈":   ["去「信息」里问人。","问纸飞机或小雨，后巷那只猫的名字。"],
+  "看见什么写什么":["去「信息」里翻聊天。","看屿声说写随笔的习惯。"],
+  "夜里":   ["去「信息」里问人。","问小雨那天晚上发生了什么。"],
+  "国庆后": ["去「信息」里问人。","问小雨那台没等到的手术。"],
+  "500":    ["去「相册」翻，或问小雨。","看转账记录里，每月5号转给小雨那笔。"],
+  "200":    ["去「相册」翻，或问小雨。","看转账记录里，每月20号那笔。"],
+  "林小满": ["去「信息」里问人。","问小雨那个信封的事。"],
+  "3:17":   ["去「信息」里问人。","问小雨给猫喂药的时间。"],
+  "北安":   ["去「相册」翻，或问晚风。","看那两张火车票的目的地，或雪景。"],
+  "小雨":   ["去「相册」里翻。","看铁盒里那两张火车票的收信人。"],
+  "慢一格": ["去「相册」里翻。","看铁盒里那两张火车票的另一个名字。"],
+  "雪地里三个人":["去「相册」里翻。","看那套没上色的雪景线稿。"],
+  "第一次见面":["去「相册」里翻。","看相册里的雪景线稿照片。"],
+  "0317":   ["去「信息」里问人。","问小雨旧手机的密码。"],
+  "闹钟":   ["去「信息」里问人。","问纸飞机或小雨，给猫定了几个闹钟。"]
+};
+
+/* ---------- 数据：相册 ---------- */
+const PHOTOS = [
+  {id:1,ph:"屿声",cap:"屿声的头像：模糊的橘猫。",img:"p_cat",need:"none"},
+  {id:2,ph:"《雪国》",cap:"他寄来的旧版《雪国》，扉页写着“等真看过雪，再一起读”。",img:"p_book",need:"none"},
+  {id:3,ph:"小票画",cap:"一张便利店小票，背面画着夜灯、一只橘猫、一个戴眼镜的人的背影。笔触简单，像随手勾的。旁边一行小字：“小票替我问好。”",img:"p_receipt",need:"funeral"},
+  {id:4,ph:"葬礼",cap:"葬礼现场——旧礼堂，不大的厅，摆着十几个花圈。正中间一张黑白照片，照片里一个年轻男人，瘦，眉毛很浓，嘴角像笑到一半停住了。照片底下写着“陈屿”两个字。",img:"p_funeral",need:"funeral"},
+  {id:5,ph:"转账",cap:"转账记录——每月5号转给“小雨”500，每月20号转给“临水镇夕阳红养老院”200，备注“周奶”。持续两年。",img:"p_transfer",need:"transfer"},
+  {id:6,ph:"信封",cap:"信封——一个普通白信封，里面有一张纸条，上面写着：“别告诉你妈，也别告诉小雨。哥最近忙。”旁边放着五张一百块。",img:"p_envelope",need:"envelope"},
+  {id:7,ph:"后巷",cap:"便利店后巷——两只橘猫，一只趴在纸箱里，一只在啃猫粮。两个猫碗，一个写着“老陈”，一个写着“小票”。",img:"p_alley",need:"alley"},
+  {id:8,ph:"铁盒",cap:"铁盒——一个旧铁盒打开，里面放着两张火车票、一张小票画、一张名片、一部屏幕碎了一角的旧手机。",img:"p_box",need:"box"},
+  {id:9,ph:"雪景线稿",cap:"一套雪景线稿，三个人一只猫，没上色。",img:"p_sketch",need:"box"},
+  {id:10,ph:"北安",cap:"北安雪景——一条小街，两边是矮房子，地上薄薄一层雪，天灰白。远处有个邮筒，旁边站着一个人，背影很小。",img:"p_snow",need:"afterword"},
+  {id:11,ph:"路灯与伞",cap:"晚风发来的照片——一本旧书翻开，夹着一张便利店小票，背面画着路灯和一把伞，笔触简单，像随手勾的。",img:"p_umbrella",need:"none"},
+  {id:12,ph:"地方志",cap:"旧船票发来的照片——一套泛黄的地方志，封面有磨损，旁边放着一张纸条，上面写着“找到了。不用谢。”",img:"p_localgaz",need:"none"},
+  {id:13,ph:"花圈",cap:"花圈——挽联上写着“书比人长久”，落款“旧船票”。",img:"p_wreath",need:"funeral"},
+  {id:14,ph:"小雨",cap:"小雨站在礼堂门口，手里攥着一个旧铁盒，低着头，看不清脸。",img:"p_xiaoyu",need:"funeral"},
+  {id:15,ph:"论坛 · 写作版",cap:"论坛写作版帖子截图——黑底白字，帖子标题“便利店凌晨三点”，正文只有一句话：“关东煮的汤在锅里转圈，像有人舍不得走。”底下几条回复，版主标了“荐”。",img:"p_forum_write",need:"funeral"},
+  {id:16,ph:"论坛 · 画画版",cap:"论坛画画版帖子截图——一套雪景线稿，画的是雪地里三个人和一只猫，线条干净，但没上色。底下有人问“为什么不画完”，楼主回复“等真看过雪再上色”。",img:"p_forum_draw",need:"funeral"},
+  {id:17,ph:"论坛 · 纪念帖",cap:"论坛纪念帖截图——标题“‘三点十七’的账号已设为纪念账号”，底下十几页回复，有人问“他怎么了”，版主回复“走了”。",img:"p_forum_memorial",need:"funeral"},
+  {id:18,ph:"论坛 · 旧书市集",cap:"论坛写作版截图——帖子标题“旧书市集”，正文写着老头数零钱那段，底下有人回复“好”，版主标了“荐”。",img:"p_forum_market",need:"forum2"},
+  {id:19,ph:"论坛 · 两只猫",cap:"论坛画画版截图——一张小票画，画着便利店后巷，两个猫碗，一大一小。底下有人问“叫什么”，楼主回复“老陈。小票。”",img:"p_forum_cats",need:"forum2"},
+  {id:20,ph:"火车票",cap:"两张火车票——十月三号，去北安。一张写着“小雨”，一张写着“慢一格”。",img:"p_ticket",need:"box"},
+  {id:21,ph:"雪地三人",cap:"小票画——便利店小票背面画着雪地里三个人：一个高个子、一个矮个子、一个戴眼镜的。旁边写：“第一次见面，在雪地。”",img:"p_snowdraw",need:"box"},
+  {id:22,ph:"旅馆名片",cap:"北安旅馆名片——普通名片，背面手写：“带小雨来看雪。带慢一格来画画。”",img:"p_card",need:"box"},
+  {id:23,ph:"上色的雪",cap:"上色后的雪景画——原先是线稿，现在雪是白的，天是灰的，两个背影一高一矮，矮的牵着猫。猫是橘色的。旁边多了一个戴眼镜的背影。",img:"p_snowcolor",need:"afterword"},
+  {id:24,ph:"意见箱",cap:"旅馆前台意见箱——一个旧木箱，投口里露出半张折好的纸。",img:"p_suggest",need:"afterword"}
+];
+/* 截图类用代码渲染（更清晰），不占生成图 */
+const CODE_SHOTS = ["p_transfer","p_envelope","p_forum_write","p_forum_draw","p_forum_memorial","p_forum_market","p_forum_cats"];
+
+/* ---------- 数据：拾页论坛检索 ---------- */
+const WEB = [
+  {kw:["三点十七","屿声","拾页","写作版","关东煮","凌晨"],url:"shiye.example.com/u/sandianshiqi/write",
+   title:"拾页论坛 · 三点十七 · 写作版",
+   snippet:"签名：别麻烦人。“便利店凌晨三点，关东煮的汤在锅里转圈，像有人舍不得走。”底下：野渡：矫情 / 大橘：看饿了 / 荐。三点十七（回复）：不是诗。看见什么记什么。",need:"none"},
+  {kw:["三点十七","屿声","拾页","画画版","雪景","线稿","上色"],url:"shiye.example.com/u/sandianshiqi/draw",
+   title:"拾页论坛 · 三点十七 · 画画版",
+   snippet:"一套雪景线稿，三个人一只猫，没上色。有人问（七七）：为什么不画完？三点十七：等真看过雪再上色。有人问（苏晚）：雪地里三个人是谁？三点十七：还没见着。",need:"none"},
+  {kw:["三点十七","屿声","拾页","纪念","纪念账号","走了"],url:"shiye.example.com/memorial/sandianshiqi",
+   title:"拾页论坛 · 纪念帖",
+   snippet:"“三点十七”的账号已设为纪念账号。他最后一帖是上个月，说“最近忙，回头聊”。底下跟了十几页：“橘子汽水：他帮我找过绝版书，没收钱。”“雨停之前：他寄给我的书里夹过小票画。”“山茶不晚：他说话真短啊。”“云上的信：他叫什么？多大？怎么了？”版主回复：“走了。”",need:"funeral"},
+  {kw:["三点十七","屿声","拾页","旧书市集","写作版","老头","零钱"],url:"shiye.example.com/u/sandianshiqi/write/older",
+   title:"拾页论坛 · 三点十七 · 写作版（更早）",
+   snippet:"“旧书市集收摊的时候，卖旧地图的老头在数零钱。数了三遍。我站旁边看，他抬头说‘小伙子，买不买’。我说买。他笑了。”底下：野渡：好 / 大橘：老头可爱 / 荐",need:"forum2"},
+  {kw:["三点十七","屿声","拾页","画画版","猫碗","老陈","小票","两只"],url:"shiye.example.com/u/sandianshiqi/draw/older",
+   title:"拾页论坛 · 三点十七 · 画画版（更早）",
+   snippet:"一张小票画：便利店后巷，两个猫碗，一大一小。底下（七七）：两只？三点十七（回复）：一大一小。底下（苏晚）：叫什么？三点十七：老陈。小票。底下（山茶不晚）：你养的？三点十七：捡的。",need:"forum2"},
+  {kw:["写作版","苏晚","电脑","手机","办公软件","记事本","手写"],url:"shiye.example.com/board/write/thread-2041",
+   title:"拾页论坛 · 写作版 · 《大家写随笔用电脑还是手机》",
+   snippet:"楼主苏晚：如题。我一直用电脑，但看有人拿手机写小说，真的不会丢吗。底下：七七：手机。写完截图。/ 野渡：电脑。别问。/ 三点十七：电脑，自动保存救我狗命。/ 山茶不晚：手写。/ 苏晚（回复）：手写太狠了。/ 大橘：记事本。/ 云上的信：我用免费办公软件。",need:"forum2"},
+  {kw:["写作版","七七","卡文","主角","门口","三章","小说"],url:"shiye.example.com/board/write/thread-2088",
+   title:"拾页论坛 · 写作版 · 《卡文了，主角在门口站了三章还没进去》",
+   snippet:"楼主七七：写不下去了。主角在门口站了三章，我舍不得让他进去。底下：野渡：让他进去。/ 苏晚：别进，再站一章。/ 三点十七：门口有故事。/ 七七（回复）：我试试。/ 山茶不晚：门外有猫吗。/ 七七：没有，但我可以加一只。",need:"forum2"},
+  {kw:["写作版","云上的信","下雨","雨","矫情","鞋","伞","袜子","描写"],url:"shiye.example.com/board/write/thread-2103",
+   title:"拾页论坛 · 写作版 · 《怎么描写下雨才不矫情》",
+   snippet:"楼主云上的信：一写雨就矫情，不是“雨像泪”就是“心也湿了”。怎么改。底下：晚风：别写雨，写人。/ 野渡：写鞋湿了。/ 苏晚：写伞。/ 云上的信（回复）：谢谢。/ 三点十七：写袜子。/ 云上的信：袜子赢了。",need:"forum2"},
+  {kw:["写作版","山茶不晚","稿费","八十","奶茶","第一次"],url:"shiye.example.com/board/write/thread-2117",
+   title:"拾页论坛 · 写作版 · 《第一次收到稿费，虽然只有八十》",
+   snippet:"楼主山茶不晚：第一次收到稿费，八十块。买了杯奶茶，还剩七十五。底下：大橘：恭喜。/ 橘子汽水：请客。/ 三点十七：八十也是钱。/ 山茶不晚（回复）：买了杯奶茶。/ 七七：什么奶茶七十五。/ 山茶不晚：不是，奶茶十五。剩下七十五存着。",need:"forum2"},
+  {kw:["写作版","雨停之前","投稿","渠道","短篇","约稿函","版权"],url:"shiye.example.com/board/write/thread-2126",
+   title:"拾页论坛 · 写作版 · 《求推荐靠谱的投稿渠道，短篇》",
+   snippet:"楼主雨停之前：短篇，写完了，不知道往哪投。有人有靠谱渠道吗。底下：晚风：别去某某。/ 野渡：先看约稿函。/ 苏晚：私信你一个。/ 雨停之前（回复）：谢谢。/ 大橘：记得看版权。/ 雨停之前：好。",need:"forum2"},
+  {kw:["写作版","三点十七","屿声","打卡","五百字","红包","一起"],url:"shiye.example.com/board/write/thread-2140",
+   title:"拾页论坛 · 写作版 · 《每天写五百字打卡帖，有人一起吗》",
+   snippet:"楼主三点十七：每天写五百字，打卡。不写就发红包。有人一起吗。底下：七七：我三百。/ 苏晚：我一百。/ 野渡：夜班不固定。/ 三点十七（回复）：多少都算。/ 大橘：我五十。",need:"forum2"},
+];
+
+/* ---------- 完整纪念文 ---------- */
+const MEMORIAL_TITLE = "从只言片语中认识你";
+const MEMORIAL = [
+ "我们是在“纸页漂流”群里认识的。那是个旧书交换群，人不多，拢共十来个，都是真同好。有天半夜我睡不着，在群里发了句：“有没有人觉得《雪国》开头那段火车窗玻璃上的倒影写得特别瘆人？”凌晨，屿声回我：“瘆人就对了。川端康成写的就是活人看死人。”我点进他主页，签名只有四个字：“别麻烦人。”",
+ "后来我们私聊多了。他说话短，但每句都在点上。我发十句，他回一句，但那一句总能接住我。他给我寄过一本旧版《雪国》，扉页写：“等真看过雪，再一起读。”书里夹着一张便利店小票背面的画：夜灯、橘猫、一个戴眼镜的人背影。背面写：“小票替我问好。”我问他小票是谁，他说：“捡的。”",
+ "他在论坛发过几段自己写的随笔。有一句我记到现在：“便利店凌晨三点，关东煮的汤在锅里转圈，像有人舍不得走。”苔灯说这叫诗，他说不是，就是看见什么记什么。可群里人都知道，他看见的东西跟别人看见的不一样。他画的小票画也是，路灯、猫碗、雪地、背影，几笔就勾出个形状，像随手写的字，又像藏了半句话。",
+ "我们约了十月二号旧书市集见面。他说把《雪国》当面给我，还说要给我看一张画。",
+ "十月二号他没来。",
+ "十月四号，一个陌生女孩用他微信回我：“我是他妹妹小雨。我哥走了。葬礼在明天。”",
+ "我盯着那行字看了很久。第一反应是：他是不是又上夜班睡过头了？第二反应是：我们认识没多久，第一次见面，在葬礼。",
+ "我去了他的城市。葬礼很小，在一间旧礼堂。小雨把手机交给我，说：“你是他最近联系最多的人。他提过你。”她说这话时没哭，就是一直捏着手机壳边角，捏得发白。",
+ "我坐在最后一排，翻我和他的聊天记录。那段时间，他总在凌晨上线。我以为他是夜猫子。后来才知道，那是便利店夜班最难熬的一个小时。过了三点十七，天就快亮了。",
+ "葬礼上店长刘姐红着眼说：“小陈走前一个星期突然请假三天，说去办点事。我问他什么事，他说‘好事’。他从来没请过假，发烧三十九度都来。我骂他，他就笑，说‘刘姐，我没事’。”",
+ "小雨说：“他跟我说，等哥好了，带你去见一个人。我问谁，他不说，就笑。他很少笑。”",
+ "葬礼后我回到群里。苔灯说，屿声走前半个月问过他，论坛账号能不能设成纪念账号。苔灯说：“你才多大。”他说：“随便问问。”晚风说，屿声寄给她的书里也夹过检查单，她问他是不是生病了，他说“帮朋友问的”。纸飞机说，上个月在便利店门口见过他，他脸色很差，说“夜班熬的”，然后指了后巷一只橘猫，说“别告诉别人”。",
+ "我去了“拾页”论坛。论坛人多，旧书、写作、画画几个版块都热闹。我搜“三点十七”，跳出来几十条帖子。写作版有他的短句，最新一条是上个月：“最近忙，回头聊。”画画版有他那套雪景线稿，有人问为什么不画完，他说：“等真看过雪再上色。”有人问雪地里那三个人是谁，他回：“还没见着。”",
+ "论坛上还有一条版主发的纪念帖，底下跟了十几页。有人说“他给我寄过书，里面夹了张画”，有人说“他帮我找过绝版书，没收钱”，有人说“他说话真短啊”。有人问“他叫什么”，没人知道。有人问“他多大”，没人知道。有人问“他怎么了”，版主说：“走了。”",
+ "我一条一条翻，翻到半夜。论坛上没人知道他叫什么，没人知道他上夜班，没人知道他心脏有问题。大家只知道“三点十七”这个人，说话短，画得几笔就勾出个形状，像随手写的字，又像藏了半句话。可这些只言片语拼起来，我好像第一次看清他：一个在便利店夜班间隙写短句的人，一个在收银小票背面画画的人，一个帮人找书不收钱的人，一个说“不用。谢谢”的人，一个把手术说成“检查完了”的人。",
+ "我去了便利店后巷。老陈和小票还在。老陈趴在纸箱里，小票在啃猫粮。猫碗上那个“陈”字被雨淋得有点花了。我蹲下来喂它们。小票蹭我手，老陈看了我一眼，继续睡。我想起他画里那只猫，脖子上挂着“老陈”的牌子，画得特别认真。他画雪景线稿没上色，说等真看过雪再上色。可他没等到。",
+ "葬礼后小雨把一个旧铁盒给我。里面有两张十月三号去北安的火车票，一张写“小雨”，一张写“慢一格”。有一张便利店小票，背面画着雪地里三个人：一个高个子、一个矮个子、一个戴眼镜的。旁边写：“第一次见面，在雪地。”还有一张北安旅馆名片，背面写：“带小雨来看雪。带慢一格来画画。”",
+ "铁盒最底下是一部旧手机。密码我试了0317，开了。",
+ "草稿箱里有一条没发给我的消息：“慢一格，明天我要去医院做术前检查。其实我一直没告诉你，我心脏有点问题。别担心，是好事。等好了，我想去看雪。你要不要一起？”下面还有一行被删掉的：“算了，你肯定嫌远。”",
+ "我盯着“你肯定嫌远”看了很久。我从来没跟他说过我怕远。我连他住哪个城市都是他死后才知道的。他凭什么觉得我会嫌远？他凭什么替我做决定？他凭什么把邀请留在草稿箱里，然后自己走了？",
+ "我气得想骂他。可骂不出来。因为我知道他为什么删。他怕麻烦我。他这个人，连发烧三十九度都跟店长说“没事”，连手术费差三万二都不跟妹妹开口，连想邀请网友看雪都觉得“人家肯定嫌远”。他把所有人都安排好了：妹妹的雪、周奶奶的两百、老陈和小票的猫粮、店里的班。就是没安排自己。",
+ "我们认识没多久。我没见过他。我不知道他长什么样，不知道他声音除了群里那声“嗯”之外是什么样。可我在他死后，从只言片语里认识了他：",
+ "一个六岁在村口等妈妈、后来不等了改等奶奶回家的人；一个把奶奶的猫偷偷养在后巷、每天定两个闹钟喂药的人；一个每月给养老院转两百、备注“周奶”的人；一个给妹妹同学塞信封写“别告诉你妈”的人；一个在收银小票背面画雪、在论坛写“关东煮的汤像有人舍不得走”的人；一个把手术说成“好事”、把邀请留在草稿箱里、把“你肯定嫌远”删掉的人。",
+ "他的一生很短，短到只够留在别人的只言片语里。可那些只言片语拼起来，是一个特别可气又特别温柔的人。可气在他什么都不说，温柔在他什么都做了。",
+ "我们约了十月二号见面。十月二号他没来。"
+];
+
+/* ---------- 后记 ---------- */
+const AFTERWORD_TITLE = "北安的雪";
+const AFTERWORD = [
+ "今年冬天，我去了北安。",
+ "我拍了一张雪景，发在他对话框里。然后把他那张雪景线稿打印出来，上了色。雪是白的，天是灰的，两个背影一高一矮，矮的牵着猫。猫我画成了橘色，因为老陈和小票都是橘的。",
+ "我在北安住了一晚，就是他名片背面写的那家旅馆。前台问我几个人，我说两个。她看了我一眼，没多问。房间很小，暖气很足。我坐在窗边，把《雪国》翻开，扉页上他的字还在：“等真看过雪，再一起读。”",
+ "我读到一半，窗外的雪下大了。我想起他在论坛写的那句“关东煮的汤在锅里转圈，像有人舍不得走”。他舍不得走，可他走了。他把所有人都安排好了，自己没留下。",
+ "第二天早上，我把那张上了色的画折好，塞进旅馆前台的意见箱。背面我写了一行字：“他画对了。雪地里有三个人。”",
+ "屿声，雪我替你看了。北安的雪不大，落地就化。但够上色了。",
+ "你没回我。没关系。我知道你这次不是不想回。你只是终于不用再上夜班了。",
+ "第一次见面，在雪地。你画对了。"
+];
+
+
+/* ====================== 渲染与玩法 ====================== */
+const screen=document.getElementById("screen");
+const statusbar=document.getElementById("statusbar");
+const homebar=document.getElementById("homebar");
+let typeTimer=null;
+
+function clock(){
+  try{
+    const d=new Date(),h=String(d.getHours()).padStart(2,"0"),m=String(d.getMinutes()).padStart(2,"0");
+    const el=document.getElementById("clock");if(el)el.textContent=h+":"+m;
+  }catch(e){}
+}
+clock();setInterval(clock,30000);
+function setStatusLight(dark){
+  homebar.classList.toggle("ondark",!!dark);homebar.classList.toggle("onlight",!dark);
+  try{statusbar.style.background=dark?"#0e1118":"transparent";}catch(e){}
+}
+function toast(msg){
+  let t=document.createElement("div");t.className="toast";t.textContent=msg;
+  document.body.appendChild(t);setTimeout(()=>t.classList.add("show"),20);
+  setTimeout(()=>{t.classList.remove("show");setTimeout(()=>t.remove(),300);},2200);
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+/* 阶段可用性 */
+function appOn(name){
+  if(name==="chat")return true;
+  if(name==="notes")return true;
+  const p1done=!!state.puzzles["p1"];   /* 完成第一段，才看得见葬礼之后 */
+  if(name==="search")return p1done;
+  if(name==="photos")return true;   /* 相册开局可开：《雪国》扉页线索在此，供第一段填空 */
+  if(name==="contacts")return p1done;
+  return false;
+}
+
+function renderIntro(){
+  setStatusLight(true);
+  screen.innerHTML=`<div class="view" id="intro">
+    <div class="bookwrap"><div class="bookpage">
+      <div class="ptop">拾 页 · 旧 书</div>
+      <div class="prule1"></div>
+      <div class="pbooktitle">迟晤</div>
+      <div class="pabbr">After the Farewell</div>
+      <div class="pdivider"><span>✦</span></div>
+      <div class="pnote">本作品故事内容由 <b>AI 生成</b><br>人物、情节与对话均为虚构</div>
+      <div class="pstart" data-act="intro:start">翻 开 · 开 始</div>
+      <div class="pno">— 一 —</div>
+    </div></div>
+  </div>`;
+}
+
+function renderLock(){
+  setStatusLight(true);
+  screen.innerHTML=`<div class="view" id="lock">
+    <div class="lt"><div class="ltime" id="ltime">--:--</div>
+      <div class="ldate">10月10日 星期六</div></div>
+    <div class="noti"><b>纸页漂流</b><br>苔灯：你们还记得屿声吗？</div>
+    <div class="lockhandle" data-act="unlockphone"><span class="chev">›</span> 轻点解锁</div>
+  </div>`;
+  clock();
+  const lt=document.getElementById("ltime");
+  if(lt){const c=document.getElementById("clock");lt.textContent=c?c.textContent:"--:--";}
+}
+
+function renderHome(){
+  setStatusLight(false);
+  const apps=[
+    {k:"chat",n:"信息",i:"💬",bg:"#2ecc71",on:true,red:!state.seen.paper},
+    {k:"search",n:"浏览器",i:"🌐",bg:"#5ac8fa",on:appOn("search")},
+    {k:"photos",n:"相册",i:"🖼️",bg:"#ff6b6b",on:appOn("photos")},
+    {k:"notes",n:"备忘录",i:"📝",bg:"#ffd24a",fg:"#5a4a00",on:appOn("notes")},
+    {k:"contacts",n:"通讯录",i:"👤",bg:"#7e9bd8",on:appOn("contacts")}
+  ];
+  const grid=apps.map(a=>`<div class="app ${a.on?"":"zero"}" ${a.on?`data-act="app:${a.k}"`:""}>
+    <div class="ic" style="background:${a.bg}${a.fg?";color:"+a.fg:""}">${a.i}${a.red?'<span class="badge">3</span>':""}</div>
+    <div class="lab">${a.n}</div></div>`).join("");
+  let stageBtn="";
+  if(state.stage===2)stageBtn='<button class="stagebtn" data-act="tofuneral">去参加屿声的葬礼</button>';
+  else if(state.stage===4)stageBtn='<button class="stagebtn" data-act="memorial">读《从只言片语中认识你》</button>';
+  screen.innerHTML=`<div class="view" id="home">
+    <div class="hclock"><div class="htime" id="htime">--:--</div>
+      <div class="hdate">10月 · 临水镇</div></div>
+    <div class="grid">${grid}</div>
+    ${stageBtn}
+  </div>`;
+  const ht=document.getElementById("htime");
+  if(ht){const c=document.getElementById("clock");ht.textContent=c?c.textContent:"--:--";}
+}
+
+function chatRow(k,c,sub){
+  return `<div class="chatrow" data-act="open:chat:${k}">
+    <div class="avatar" style="background:${c.color}">${c.avatar}</div>
+    <div class="mid"><div class="nm"><span>${c.name}</span><span class="t">${sub?.t||c.time||""}</span></div>
+    <div class="prev">${sub?.p||c.preview||""}</div></div></div>`;
+}
+
+function chatVisible(k,c){
+  if(k==="xiaogroup")return state.newGroup;
+  if(k==="xiaoyu")return state.xiaoyuAdded;
+  return true;
+}
+
+function renderChatList(){
+  setStatusLight(false);
+  const tab=state.chattab||"msgs";
+  const tabs=`<div class="ctabs"><div class="ctab ${tab==="msgs"?"on":""}" data-act="chattab:msgs">消息</div>
+    <div class="ctab ${tab==="contacts"?"on":""}" data-act="chattab:contacts">通讯录</div></div>`;
+  let body="";
+  if(tab==="msgs"){
+    const order=["paper","taideng","yusheng","wanfeng","zhifeiji","qingdou","jiuchuanpiao","nanzhi","xiaogroup","xiaoyu"];
+    const rows=order.filter(k=>CHATS[k]&&chatVisible(k,CHATS[k])).map(k=>{
+      const c=CHATS[k];
+      return `<div class="chatrow" data-act="open:chat:${k}">
+        <div class="avatar" style="background:${c.color}">${c.avatar}</div>
+        <div class="mid"><div class="nm"><span>${c.name}</span><span class="t">${c.time}</span></div>
+        <div class="prev">${c.preview}</div></div></div>`;
+    }).join("");
+    body=`<div class="scroll chatlist">${rows}</div>`;
+  }else{
+    const friends=[["taideng","群主 · 爱张罗事"],["wanfeng","感性 · 爱聊书"],["zhifeiji","直来直去"],
+      ["qingdou","安静 · 慢慢看"],["jiuchuanpiao","年长 · 讲礼数"],["nanzhi","大大咧咧"],
+      ["yusheng","别麻烦人 · 已无法接收消息"]];
+    const frows=friends.map(([k,p])=>chatRow(k,CHATS[k],{p})).join("");
+    const xrow=state.xiaoyuAdded?`<div class="cgroup">家人</div>${chatRow("xiaoyu",CHATS.xiaoyu,{p:"屿声的妹妹"})}`:
+      `<div class="cgroup">还没加上的</div><div class="note-item" style="opacity:.6"><div class="nt">小雨</div><div class="np">葬礼之后再联系</div></div>`;
+    const me=`<div class="cgroup">我</div><div class="note-item" style="border-left-color:#95ec69;cursor:default">
+      <div class="nt">慢一格</div><div class="np">签名：我这人懒，超过两小时车程的地方不去</div></div>`;
+    const lurkers=["野渡","橘子汽水","雨停之前","云上的信"]
+      .map(n=>`<div class="note-item" style="opacity:.6;cursor:default"><div class="nt">${n}</div>
+        <div class="np">群里的人 · 没单独聊过</div></div>`).join("");
+    body=`<div class="scroll chatlist">${me}<div class="cgroup">纸页漂流 · 群友</div>${frows}
+      <div class="cgroup">纸页漂流 · 群里其他人</div>${lurkers}${xrow}</div>`;
+  }
+  screen.innerHTML=`<div class="view"><div class="topbar"><div class="back" data-act="home">‹</div>
+    <div class="title">信息</div><div class="act"></div></div>${tabs}${body}</div>`;
+}
+
+function senderInfo(name){
+  const k=Object.keys(CHATS).find(k=>CHATS[k].name===name);
+  if(k)return {avatar:CHATS[k].avatar,color:CHATS[k].color};
+  if(name==="我")return {avatar:"我",color:"#9aa0ad"};
+  return {avatar:(name||"?").slice(0,1),color:"#8a8f99"};
+}
+const KEYWORDS=[ "看见什么写什么", "雪地里三个人", "第一次见面", "等真看过雪", "纪念账号", "二十首情诗", "书比人长久", "十月二号", "十月三号", "下午两点", "凌晨三点", "三点十七", "单个句号", "临期饭团", "旧书市集", "旧地图册", "雪景线稿", "出趟远门", "国庆后", "回头聊", "小票画", "关东煮", "猫碗", "路灯", "窗台", "后巷", "数零钱", "随笔", "地方志", "城记", "漠河", "北安", "临水镇", "便利店", "别麻烦人", "最近忙", "陈屿", "老陈", "小票", "小雨", "慢一格", "林小满", "刘姐", "周奶", "特短", "很短", "看人", "凌晨", "夜里", "上色", "浪费", "雪国", "屿声", "苔灯", "晚风", "纸飞机", "青豆", "旧船票", "南枝", "纸页漂流", "拾页", "500", "200", "0317", "3:17", "3:20", "闹钟", "侍桁", "图书馆", "旧书", "快递费", "猫粮", "写作版", "电脑", "手机", "主角", "门口", "三章", "泪", "心", "鞋", "伞", "袜子", "稿费", "八十块", "奶茶", "短篇", "投稿渠道", "约稿函", "版权", "五百字", "打卡", "红包", "自动保存", "记事本", "手写", "办公软件", "截图", "卡文", "矫情", "写人", "三个月前", "两个月前", "一个月前", "云上的信", "雨停之前", "大橘", "橘子汽水", "野渡", "山茶不晚", "苏晚", "七七", "下雨", "两本" ];;
+function keywordRegex(){
+  const kws=KEYWORDS.slice().sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  return new RegExp("("+kws.join("|")+")","g");
+}
+/* 与 linkify 使用同一套“长词优先”规则，判断一段文字实际会生成哪些可点关键词。 */
+function keywordsIn(text){
+  const found=new Set();
+  if(!text)return found;
+  const re=keywordRegex(),s=esc(String(text));
+  let m;
+  while((m=re.exec(s))){found.add(m[1]);if(m[0]==="")re.lastIndex++;}
+  return found;
+}
+function linkify(text){
+  if(!text)return text;
+  const re=keywordRegex();
+  return esc(text).replace(re,(m,w)=>`<span class="kw ${state.recorded.includes(w)?"rec":""}" data-act="kw:${w}">${w}</span>`).replace(/\n/g,"<br>");
+}
+
+function msgVisible(m){
+  if(m.early&&state.sub<2)return false;
+  if(m.after&&state.sub<1)return false;
+  return true;
+}
+
+function renderChat(k){
+  setStatusLight(false);
+  const c=CHATS[k];if(!c)return;
+  state.seen[k]=true;state._cur=k;
+  if(k==="yusheng"){ state.seen.yusheng=true; }
+  if(k==="xiaoyu"&&!state.xiaoyuAdded){state.xiaoyuAdded=true;}
+  saveGame();
+  const isGroup=!!c.members;
+  /* 原始数据 + 玩家问过的问答（持久化），避免切走/续玩后对话消失 */
+  const msgs=c.msgs.filter(msgVisible).concat((state.chatLog[k]||[]).filter(msgVisible));
+  const searchBar=`<div class="chatsearch"><input id="chatq" placeholder="在当前对话中搜索" autocomplete="off"><span class="csearchic">🔍</span></div>`;
+  const asksHtml=renderAsks(k);
+  const title=c.name+(c.sign?`<span style="font-size:11px;color:#9aa0ad;font-weight:400;margin-left:7px">${linkify(c.sign)}</span>`:"")
+    +(isGroup?`<span style="font-size:11px;color:#9aa0ad;font-weight:400;margin-left:7px">${c.members.length}人</span>`:"");
+  const input=c.dead
+    ? `<div class="chatinput"><div class="cinput" style="color:#b5b7bf">对方已无法接收消息。</div></div>`
+    : `<div class="chatinput"><span class="cplus">＋</span><div class="cinput">点下面的话，发给对方</div><span class="cemo">☺</span></div>`;
+  screen.innerHTML=`<div class="view"><div class="topbar"><div class="back" data-act="app:chat">‹</div>
+    <div class="title">${isGroup?title:`<span class="havatar" style="background:${c.color}">${c.avatar}</span>${title}`}</div>
+    <div class="act"></div></div>${searchBar}
+    <div class="scroll msgs" id="msgbox">${chatInnerHTML(k,msgs)}</div>
+    ${input}${asksHtml}</div>`;
+  const sc=screen.querySelector(".scroll");if(sc)sc.scrollTop=sc.scrollHeight;
+}
+
+function askAvailable(k,a){
+  if(!a||typeof a!=="object")return false;
+  if(state.asked[k+":"+a.id])return false;
+  if(a.needSeen&&!state.seen[a.needSeen])return false;
+  if(a.needAsked&&!state.asked[k+":"+a.needAsked])return false;
+  if(a.needStage&&state.stage<a.needStage)return false;
+  if(a.needSub&&state.sub<a.needSub)return false;
+  return true;
+}
+
+function renderAsks(k){
+  const c=CHATS[k];
+  const all=c.asks||[];
+  const list=all.filter(a=>askAvailable(k,a));
+  const asked=all.filter(a=>state.asked[k+":"+a.id]);
+  const canGoFuneral=k==="xiaogroup"&&state.newGroup&&!state.funeralAttended
+    &&["F1","F2"].every(id=>state.asked["xiaogroup:"+id]);
+  let body="";
+  if(list.length){
+    body+=`<div class="aslabel">—— 说点什么 ——</div>`+
+      list.map(a=>`<button class="qbtn" data-act="ask:${k}:${a.id}">${a.q}</button>`).join("");
+  }
+  /* 问过的仍保留为“回看”入口，点它跳到那段对话，随时补记录里面的划线词 */
+  if(asked.length){
+    body+=`<div class="aslabel">—— 问过的 · 点一下回看 ——</div>`+
+      asked.map(a=>`<button class="qbtn reviewed" data-act="review:${k}:${a.id}">${a.q}<span class="rvtag">回看</span></button>`).join("");
+  }
+  if(!list.length&&!asked.length){
+    if(canGoFuneral){
+      body=`<button class="qbtn" style="background:#3a4a45" data-act="tofuneral">去参加屿声的葬礼 →</button>`;
+    }else return "";
+  }else if(canGoFuneral&&!list.length){
+    body+=`<button class="qbtn" style="background:#3a4a45" data-act="tofuneral">去参加屿声的葬礼 →</button>`;
+  }
+  return `<div class="asks ${state.asksCollapsed?"collapsed":""}">
+    <div class="askhead" data-act="toggleasks"><span>说点什么 · ${list.length} 句${asked.length?" · 已问 "+asked.length:""}</span><span class="chev">⌄</span></div>
+    <div class="askbody">${body}</div></div>`;
+}
+function toggleAsks(){
+  state.asksCollapsed=!state.asksCollapsed;
+  const box=document.querySelector(".asks");
+  if(box)box.classList.toggle("collapsed",state.asksCollapsed);
+}
+
+function sendAsk(k,id){
+  const c=CHATS[k],a=(c.asks||[]).find(x=>x.id===id);
+  if(!a||!askAvailable(k,a))return;
+  state.asked[k+":"+id]=true;
+  /* 持久化整段问答：玩家的问题 + 对方逐条回复。即使动画未播完切走，下次进来也能完整重现 */
+  if(!state.chatLog[k])state.chatLog[k]=[];
+  const qid=k+":"+id;
+  state.chatLog[k].push({r:"me",t:"",x:a.q,qid});
+  (a.replies||[]).forEach(r=>state.chatLog[k].push({r:"them",t:"",name:r.name,x:r.x,qid}));
+  const box=document.getElementById("msgbox");
+  if(box){
+    const me=document.createElement("div");
+    me.className="row me";me.setAttribute("data-qid",qid);
+    me.innerHTML=`<div class="msgwrap me"><div class="bubble me">${esc(a.q)}</div></div>`;
+    box.appendChild(me);
+    if(!a.replies.length){box.scrollTop=box.scrollHeight;}
+    else{
+      let typingEl=null;
+      const showTyping=(host,name)=>{
+        if(typingEl&&typingEl.parentNode)typingEl.remove();
+        const sa=senderInfo(name);
+        const t=document.createElement("div");t.className="row them typing";
+        t.innerHTML=`<div class="cav" style="background:${sa.color}">${sa.avatar}</div>
+          <div class="msgwrap them"><div class="mname">${name}</div><div class="bubble them">···</div></div>`;
+        host.appendChild(t);typingEl=t;
+      };
+      showTyping(box,a.replies[0].name);
+      box.scrollTop=box.scrollHeight;
+      a.replies.forEach((r,i)=>{
+        const delay=i===0 ? 600+Math.random()*400 : 1200+i*200+Math.random()*600;
+        setTimeout(()=>{
+          const cur=document.getElementById("msgbox");
+          if(!cur||cur!==box)return;
+          const nearBottom=cur.scrollHeight-cur.scrollTop-cur.clientHeight<140;
+          if(typingEl&&typingEl.parentNode)typingEl.remove();
+          const row=document.createElement("div");row.className="row them";row.setAttribute("data-qid",qid);
+          const sa=senderInfo(r.name);
+          row.innerHTML=`<div class="cav" style="background:${sa.color}">${sa.avatar}</div>
+            <div class="msgwrap them"><div class="mname">${r.name}</div><div class="bubble them">${linkify(r.x)}</div></div>`;
+          cur.appendChild(row);
+          if(i<a.replies.length-1)showTyping(cur,a.replies[i+1].name);
+          else typingEl=null;
+          if(nearBottom)cur.scrollTop=cur.scrollHeight;
+        },delay);
+      });
+    }
+  }
+  if(a.unlock==="newgroup"){ state.newGroup=true;toast("苔灯拉你进了「屿声的事」"); }
+  if(a.unlock==="photo_transfer")toast("相册里多了一张转账截图");
+  if(a.unlock==="photo_envelope")toast("相册里多了一张信封照片");
+  if(a.unlock==="photo_alley")toast("相册里多了后巷的照片");
+  if(a.unlock==="photo_box")toast("相册里多了铁盒的照片");
+  if(k==="xiaogroup"&&["F3","F4","F5","F6"].every(x=>state.asked["xiaogroup:"+x]))state.funeralRead=true;
+  saveGame();
+  const asks=screen.querySelector(".asks");
+  if(asks)asks.outerHTML=renderAsks(k);
+}
+
+/* 回看已问过的问题：滚到那段对话并短暂高亮，方便补点里面没记的划线词 */
+function reviewAsk(k,id){
+  const box=document.getElementById("msgbox");
+  const qid=k+":"+id;
+  if(!box){
+    if(CHATS[k])renderChat(k);
+    setTimeout(()=>reviewAsk(k,id),120);
+    return;
+  }
+  const rows=Array.from(box.querySelectorAll('[data-qid="'+qid+'"]'));
+  if(rows.length){
+    try{rows[0].scrollIntoView({behavior:"smooth",block:"center"});}catch(e){rows[0].scrollIntoView();}
+    rows.forEach(r=>r.classList.add("review-flash"));
+    setTimeout(()=>rows.forEach(r=>r.classList.remove("review-flash")),1800);
+  }
+}
+
+/* 缺词可跳线索：找到某个词最容易拿到的位置（静态聊天 > 相册说明 > 论坛），返回可跳转的路由 */
+function findClue(w){
+  const hasWord=text=>keywordsIn(text).has(w);
+  /* 1. 当前可见的聊天消息（含已问出的回复）里出现该词，最稳 */
+  for(const [k,c] of Object.entries(CHATS)){
+    if(!chatVisible(k,c))continue;
+    const isGroup=!!c.members;
+    const msgs=(c.msgs||[]).filter(msgVisible).concat((state.chatLog[k]||[]).filter(msgVisible));
+    const shown=(c.sign&&hasWord(c.sign))||msgs.some(m=>m.r!=="sys"&&(
+      (m.x&&hasWord(m.x))||(isGroup&&m.r==="them"&&m.name&&hasWord(m.name))
+    ));
+    if(shown)return {route:"open:chat:"+k,type:"chat"};
+  }
+  /* 2. 当前已经解锁的相册说明里出现该词 */
+  for(const ph of (PHOTOS||[])){
+    if(photoVisible(ph)&&hasWord(ph.cap))return {route:"open:photo:"+ph.id,type:"photo",pid:ph.id};
+  }
+  /* 3. 浏览器解锁后：搜索能命中且正文实际显示该词 */
+  if(appOn("search")){
+    for(const we of (WEB||[])){
+      if(webVisible(we)&&webMatches(we,w)&&hasWord(we.snippet)){
+        return {route:"web",type:"web",word:w};
+      }
+    }
+  }
+  /* 4. 当前可问的提问回复里出现该词：跳到会话并自动问出那段 */
+  for(const [k,c] of Object.entries(CHATS)){
+    if(!chatVisible(k,c))continue;
+    for(const a of (c.asks||[])){
+      if(!(state.asked[k+":"+a.id]||askAvailable(k,a)))continue;
+      if((a.replies||[]).some(r=>hasWord(r.x)))return {route:"open:chat:"+k,type:"ask",k,askId:a.id};
+    }
+  }
+  return null;
+}
+/* 跳到线索处，并高亮含该词的划线词 */
+function gotoClue(pid,w){
+  state._clue={pid,word:w};saveGame();
+  const c=findClue(w);
+  if(!c){toast("这个词藏在后面的故事里，继续往下玩就会出现");return;}
+  if(c.type==="web"){
+    runKeywordSearch(w);
+    setTimeout(()=>flashClueWord(w),260);
+  }else if(c.type==="ask"){
+    route(c.route);
+    const qid=c.k+":"+c.askId;
+    if(!state.asked[qid])setTimeout(()=>sendAsk(c.k,c.askId),120); /* 没问过就自动问出来 */
+    flashClueWordWhenReady(w,0);
+  }else{
+    route(c.route);
+    setTimeout(()=>flashClueWord(w),220);
+  }
+  setTimeout(()=>showClueBar(),300);
+}
+/* 浮动返回条：跳去找线索后，一键回到填空页 */
+function showClueBar(){
+  clearClueBar();
+  const c=state._clue;if(!c||!c.pid)return;
+  const got=state.recorded.includes(c.word);
+  const bar=document.createElement("div");
+  bar.className="cluebar";bar.id="cluebar";
+  bar.innerHTML=`<span class="cluebar-t">${got?"「"+esc(c.word)+"」已记下":"点划线词记下「"+esc(c.word)+"」"}</span>`+
+    `<span class="cluebar-b" data-act="clueback:${c.pid}">回填空</span>`;
+  document.body.appendChild(bar);
+}
+function clearClueBar(){const el=document.getElementById("cluebar");if(el)el.remove();}
+function flashClueWord(w){
+  const els=Array.from(document.querySelectorAll(".kw")).filter(e=>e.textContent.includes(w));
+  if(!els.length)return;
+  try{els[0].scrollIntoView({behavior:"smooth",block:"center"});}catch(e){els[0].scrollIntoView();}
+  els.forEach(e=>e.classList.add("clue-hl"));
+  setTimeout(()=>els.forEach(e=>e.classList.remove("clue-hl")),2600);
+}
+/* 提问回复是逐条动画出现的，等含该词的词出现后再高亮（最多等约 8 秒） */
+function flashClueWordWhenReady(w,n){
+  const els=Array.from(document.querySelectorAll(".kw")).filter(e=>e.textContent.includes(w));
+  if(els.length){flashClueWord(w);return;}
+  if(n>26)return;
+  setTimeout(()=>flashClueWordWhenReady(w,n+1),300);
+}
+
+function chatInnerHTML(k,msgs){
+  const c=CHATS[k],isGroup=!!c.members;
+  let prevKey="";
+  const body=msgs.map(m=>{
+    if(m.r==="sys")return `<div class="sys"><span>${esc(m.x)}</span></div>`;
+    if(m.type==="photo"){
+      const sa=senderInfo(m.name||"小雨");
+      return `<div class="row them"><div class="cav" style="background:${sa.color}">${sa.avatar}</div>
+        <div class="msgwrap them"><div class="mname">${m.name||"小雨"}</div>
+        <div class="cardmsg" data-act="open:photo:3"><div class="cimgrow"><div class="cimg" style="background-image:url('${IMG.p_receipt}')"></div></div>
+        <div class="ct1">小票画 · 1张</div><div class="ct2">${m.by||""}</div></div></div></div>`;
+    }
+    const r=m.r==="me"?"me":"them";
+    const key=r==="me"?"me":("them:"+(m.name||""));
+    const grp=key===prevKey?" grp":"";prevKey=key;
+    const sa=(r==="them")?senderInfo(isGroup?m.name:c.name):null;
+    const av=(r==="them"&&!grp)?`<div class="cav" style="background:${sa.color}">${sa.avatar}</div>`:"";
+    const name=(isGroup&&m.r==="them"&&m.name)?`<div class="mname">${linkify(m.name)}</div>`:"";
+    const qattr=m.qid?` data-qid="${m.qid}"`:"";
+    return `<div class="row ${r}${grp}"${qattr}>${av}<div class="msgwrap ${r}">${name}
+      <div class="bubble ${r}">${linkify(m.x)}</div>${m.t?`<div class="mtime">${m.t}</div>`:""}</div></div>`;
+  }).join("");
+  return body;
+}
+
+function filterChat(q){
+  const k=state._cur;if(!k)return;
+  const box=document.getElementById("msgbox");if(!box)return;
+  let msgs=CHATS[k].msgs.filter(msgVisible);
+  if(q){const low=q.toLowerCase();msgs=msgs.filter(m=>m.x&&m.x.toLowerCase().includes(low));
+    if(!msgs.length){box.innerHTML=`<div class="sys"><span>没有含“${q}”的消息</span></div>`;return;}}
+  box.innerHTML=chatInnerHTML(k,msgs);
+}
+
+
+/* ---------- 备忘录 / 拼图 ---------- */
+function puzzleState(pid){
+  const p=PUZZLES.find(x=>x.id===pid);
+  const done=!!state.puzzles[pid];
+  const unlocked = pid==="p1" ? true :
+    pid==="p2" ? state.sub>=1 :
+    pid==="p3" ? state.sub>=2 :
+    pid==="p4" ? state.sub>=3 :
+    pid==="p5" ? state.sub>=4 : false;
+  return {p,done,unlocked};
+}
+function filledText(p){
+  let i=0;
+  return p.text.replace(/____/g,()=>{
+    const oid=p.answer[i++];               /* 先取空位序号对应的答案 id，再去选项里找 */
+    const o=p.options.find(x=>x.id===oid);
+    return `<span class="ep-fill">${o?esc(o.x):""}</span>`;
+  });
+}
+function renderNotes(){
+  setStatusLight(false);
+  const paras=PUZZLES.map((p,i)=>{
+    const {done,unlocked}=puzzleState(p.id);
+    if(!unlocked)return `<div class="essay-para locked">
+      <div class="ep-lock">████ █████ ███ ██████<br>███████ ██ █████ ████<br>██████████ ████</div></div>`;
+    if(done)return `<div class="essay-para done"><div class="ep-body">${filledText(p)}</div></div>`;
+    return `<div class="essay-para open" data-act="open:puzzle:${p.id}">
+      <div class="ep-hd"><span class="ep-tag">点此填空</span></div>
+      <div class="ep-body">${p.text.replace(/____/g,'<span class="ep-blank">＿＿＿＿</span>')}</div></div>`;
+  }).join("");
+  const doneCount=PUZZLES.filter(p=>state.puzzles[p.id]).length;
+  const footer=doneCount===5
+    ? `<button class="again" data-act="memorial" style="margin:18px 12px">五段齐了 · 读完整的他</button>`
+    : (state.puzzles.p1&&!state.funeralAttended
+      ? `<div class="note-foot">第一段已经写好。去送屿声最后一程吧。</div>
+         <button class="again" data-act="tofuneral" style="margin:14px 12px 20px">去参加屿声的葬礼 →</button>`
+      : `<div class="note-foot">一段一段，把他拼回来。${doneCount}/5 段已完成。</div>`);
+  screen.innerHTML=`<div class="view"><div class="topbar"><div class="back" data-act="home">‹</div>
+    <div class="title">纪念屿声 · 草稿</div></div>
+    <div class="scroll essay-doc">
+      <div class="essay-cover"><div class="ec-t">从只言片语中认识你</div>
+        <div class="ec-s">给屿声 · 写在你走后的第一个冬天</div></div>
+      ${paras}${footer}
+    </div></div>`;
+}
+
+function renderPuzzle(pid){
+  setStatusLight(false);
+  const {p,done}=puzzleState(pid);
+  if(!p)return;
+  if(done){
+    screen.innerHTML=`<div class="view"><div class="topbar"><div class="back" data-act="app:notes">‹</div>
+      <div class="title">填空</div></div><div class="scroll"><div class="note-body">
+      <div class="ep-done-hd">这一段已经写好了。</div><div class="ep-body">${filledText(p)}</div></div>
+      <button class="again" data-act="app:notes" style="margin:16px 0">返回</button></div></div>`;
+    return;
+  }
+  localStorage.setItem("pz_tmp", JSON.stringify({pid,filled:[]}));
+  drawPuzzle(pid,[]);
+}
+function fillText(p,filled){
+  let i=0;
+  return p.text.replace(/____/g,()=>{
+    const oid=filled[i++];
+    const o=p.options.find(x=>x.id===oid);
+    return `<span style="color:#2f5fd0;border-bottom:1px dashed #2f5fd0">${o?o.x:"____"}</span>`;
+  });
+}
+function drawPuzzle(pid,filled,msg){
+  const {p}=puzzleState(pid);
+  const pz=PUZZLES.find(x=>x.id===pid);
+  const slots=pz.text.split("____").length-1;
+  const shown=pz.text.split("____");
+  let textHtml="";
+  shown.forEach((part,i)=>{
+    textHtml+=esc(part);
+    if(i<slots){
+      const oid=filled[i];
+      const o=oid?pz.options.find(x=>x.id===oid):null;
+      textHtml+=`<span class="blank ${o?"filled":""}" data-act="unfill:${i}">${o?esc(o.x):"____"}</span>`;
+    }
+  });
+  const recOpts=recordedOptionsFor(pid);
+  /* 同一选项可被多个空位重复使用（如第五段两处“慢一格”）：按答案所需次数判断是否用尽 */
+  const needCount={};
+  pz.answer.forEach(id=>{needCount[id]=(needCount[id]||0)+1;});
+  const usedCount={};
+  filled.filter(Boolean).forEach(id=>{usedCount[id]=(usedCount[id]||0)+1;});
+  const opts=recOpts.map(o=>{
+    const usedUp=(usedCount[o.id]||0)>=(needCount[o.id]||1);
+    return `<button class="opt ${usedUp?"used":""}" ${usedUp?"disabled":""} data-act="fill:${pid}:${o.id}">${esc(o.x)}</button>`;
+  }).join("");
+  const full=filled.filter(Boolean).length===slots && recOpts.length>=slots;
+  const missing=missingAnswerWords(pid);
+  /* 缺词统一收进「？」提示面板：逐级解锁提示，最后一步才跳去线索/推理 */
+  let clueHtml="";
+  if(missing.length){
+    clueHtml=`<div class="pzhint"><span class="hintbtn" data-act="hints:${pid}">?</span>
+      <span>还缺 ${missing.length} 个词</span></div>`;
+  }
+  /* 候选词进度：分母 = 这个阶段所有可以记录的词总数 */
+  const stageWords=stageRecordableWords();
+  const gotCount=stageWords.filter(w=>state.recorded.includes(w)).length;
+  const prog=`这个阶段一共可以记 ${stageWords.length} 个词，你已记下 ${gotCount} 个。`;
+  const need=(recOpts.length<slots||missing.length)
+    ? `<div class="pzmsg">${missing.length?"还缺几个词没记下。":"候选词还不够。"}${prog}`+
+      (missing.length?"点下面的「?」看提示。":"回聊天里点划线词再记一些。")+`</div>`:"";
+  const pzTitle=pz.title||`填空 · 第${"一二三四五"[parseInt(pid.slice(1),10)-1]||""}段`;
+  screen.innerHTML=`<div class="view"><div class="topbar"><div class="back" data-act="app:notes">‹</div>
+    <div class="title">${pzTitle}</div></div><div class="scroll">
+    ${pz.lead?`<div class="pzlead">${pz.lead}</div>`:""}
+    <div class="pztext">${textHtml}</div>
+    ${need}
+    <div class="opts">${opts}</div>
+    ${clueHtml}
+    ${msg?`<div class="pzmsg">${msg}</div>`:""}
+    ${full?`<button class="again" data-act="check:${pid}" style="margin:16px 0">写好了，看看对不对</button>`:""}
+    </div></div>`;
+}
+function fillSlot(pid,oid){
+  let tmp;
+  try{tmp=JSON.parse(localStorage.getItem("pz_tmp")||"{}");}catch(e){tmp={};}
+  if(tmp.pid!==pid||!Array.isArray(tmp.filled))tmp={pid,filled:[]};
+  const p=PUZZLES.find(x=>x.id===pid);
+  const slots=p.text.split("____").length-1;
+  const needCount={};
+  p.answer.forEach(id=>{needCount[id]=(needCount[id]||0)+1;});
+  const usedCount={};
+  tmp.filled.forEach(id=>{usedCount[id]=(usedCount[id]||0)+1;});
+  if((usedCount[oid]||0)>=(needCount[oid]||1))return;
+  let idx=tmp.filled.indexOf(null);       /* 撤词后留出的空位，优先回填 */
+  if(idx<0)idx=tmp.filled.length;
+  if(idx>=slots)return;
+  tmp.filled[idx]=oid;
+  localStorage.setItem("pz_tmp",JSON.stringify(tmp));
+  drawPuzzle(pid,tmp.filled);
+}
+function unfillSlot(i){
+  let tmp;
+  try{tmp=JSON.parse(localStorage.getItem("pz_tmp")||"{}");}catch(e){return;}
+  if(i<0||i>=tmp.filled.length)return;
+  tmp.filled[i]=null;   /* 撤掉这个词，后面的词留在原本的位置 */
+  localStorage.setItem("pz_tmp",JSON.stringify(tmp));
+  drawPuzzle(tmp.pid,tmp.filled);
+}
+function checkPuzzle(pid){
+  let tmp;
+  try{tmp=JSON.parse(localStorage.getItem("pz_tmp")||"{}");}catch(e){return;}
+  const p=PUZZLES.find(x=>x.id===pid);
+  if(!p)return;
+  const ok=tmp.filled.every((id,i)=>id===p.answer[i]);
+  if(!ok){
+    drawPuzzle(pid,tmp.filled,"有地方不太对。再想想——哪句其实不是那时的他。");
+    return;
+  }
+  state.puzzles[pid]=true;
+  if(pid==="p1"){
+    if(state.funeralAttended){state.stage=3;state.sub=Math.max(state.sub,1);toast("第一段写好了 · 葬礼后的事，慢慢浮上来");}
+    else{state.stage=2;toast("第一段写好了 · 可以去参加屿声的葬礼了");}
+  }
+  if(pid==="p2"){ state.sub=2;toast("第二段写好了 · 可以往上翻更早的聊天了"); }
+  if(pid==="p3"){ state.sub=3;state.xiaoyuAdded=true;toast("第三段写好了 · 小雨通过了好友申请"); }
+  if(pid==="p4"){ state.sub=4;toast("第四段写好了 · 铁盒和旧手机在他那儿"); }
+  if(pid==="p5"){
+    state.sub=5;state.stage=4;
+    toast("五段齐了 · 完整纪念文生成");
+  }
+  saveGame();
+  renderNotes();
+}
+
+/* ---------- 相册 ---------- */
+function photoVisible(p){
+  const need=p.need;
+  if(need==="none")return true;
+  if(need==="funeral")return state.sub>=1;
+  if(need==="transfer")return !!state.asked["xiaoyu:X6"];
+  if(need==="envelope")return !!state.asked["xiaoyu:X7"];
+  if(need==="alley")return !!state.asked["xiaoyu:X8"];
+  if(need==="box")return !!state.asked["xiaoyu:X9"];
+  if(need==="afterword")return state.afterwordShown;
+  if(need==="forum1")return state.sub>=1;
+  if(need==="forum2")return state.sub>=2;
+  return false;
+}
+function renderPhotos(){
+  setStatusLight(false);
+  const list=PHOTOS.filter(photoVisible);
+  const cards=list.map(p=>{
+    const CLABEL={p_transfer:"转账",p_envelope:"信封",p_forum_write:"拾页论坛",p_forum_draw:"拾页论坛",p_forum_memorial:"拾页论坛",p_forum_market:"拾页论坛",p_forum_cats:"拾页论坛"};
+    const thumb=CODE_SHOTS.includes(p.img)
+      ? `<div class="photo-thumb code-thumb code-thumb-${p.img}">${CLABEL[p.img]||"截图"}</div>`
+      : `<div class="photo-thumb" style="background-image:url('${IMG[p.img]}')"></div>`;
+    return `<div class="photo" data-act="open:photo:${p.id}">${thumb}<div class="cap">${p.ph}</div></div>`;
+  }).join("");
+  const phoneCard=state.asked["xiaoyu:X9"]
+    ? `<div class="photo" data-act="open:phone"><div class="photo-thumb" style="background-image:url('${IMG.p_phone}')"></div><div class="cap">旧手机 · 点开解锁</div></div>`:"";
+  screen.innerHTML=`<div class="view"><div class="topbar"><div class="back" data-act="home">‹</div>
+    <div class="title">相册</div></div><div class="scroll"><div class="photo-grid">${cards}${phoneCard}</div></div></div>`;
+}
+function renderPhoto(id){
+  setStatusLight(true);
+  const p=PHOTOS.find(x=>x.id==id);if(!p)return;
+  if(!photoVisible(p)){toast("这张照片还没解锁");renderPhotos();return;}
+  state._photo=id;
+  let visual;
+  if(CODE_SHOTS.includes(p.img)){
+    visual=`<div class="codeshot">${codeShotHtml(p.img)}</div>`;
+  }else{
+    visual=`<div class="lb-img" style="background-image:url('${IMG[p.img]}')"></div>`;
+  }
+  screen.innerHTML=`<div class="view ending" style="background:#070809;padding:0">
+    <div class="topbar" style="background:#11131c;color:#e9eaf0;border-bottom:none">
+      <div class="back" data-act="app:photos">‹</div><div class="title" style="color:#e9eaf0">${p.ph}</div></div>
+    <div class="scroll" style="padding:14px">${visual}
+      <p style="color:#cfd2dc;font-size:14px;line-height:1.9;margin:14px 4px">${linkify(p.cap)}</p>
+    </div></div>`;
+}
+function codeShotHtml(kind){
+  if(kind==="p_transfer")return `<div class="transfer">
+    <div class="ts-h">转账记录</div>
+    <div class="ts-row"><span>转账-来自屿声</span><b style="color:#e04b4b">-500.00</b></div>
+    <div class="ts-sub">每月5号 · 备注：别告诉你妈</div>
+    <div class="ts-row"><span>转账-来自屿声</span><b style="color:#e04b4b">-200.00</b></div>
+    <div class="ts-sub">每月20号 · 备注：周奶</div>
+    <div class="ts-note">同上，转了两年，从没提过。</div></div>`;
+  if(kind==="p_forum_write")return `<div class="forum">
+    <div class="fm-h">拾页论坛 <span>写作版</span></div>
+    <div class="fm-u">三点十七 <span class="fm-sign">签名：别麻烦人</span></div>
+    <div class="fm-post">便利店凌晨三点，关东煮的汤在锅里转圈，像有人舍不得走。</div>
+    <div class="fm-rep"><i>野渡</i>矫情 &nbsp;·&nbsp; <i>大橘</i>看饿了 &nbsp;·&nbsp; <b>荐</b></div>
+    <div class="fm-me">三点十七：不是诗。看见什么记什么。</div></div>`;
+  if(kind==="p_forum_draw")return `<div class="forum">
+    <div class="fm-h">拾页论坛 <span>画画版</span></div>
+    <div class="fm-u">三点十七 <span class="fm-sign">签名：别麻烦人</span></div>
+    <div class="fm-art">▓▓▓▓ 雪景线稿 · 三个人一只猫 · 未上色 ▓▓▓</div>
+    <div class="fm-rep"><i>七七</i>为什么不画完？</div>
+    <div class="fm-me">三点十七：等真看过雪再上色。</div>
+    <div class="fm-rep"><i>苏晚</i>雪地里三个人是谁？</div>
+    <div class="fm-me">三点十七：还没见着。</div></div>`;
+  if(kind==="p_forum_memorial")return `<div class="forum">
+    <div class="fm-h">拾页论坛 <span>站务</span></div>
+    <div class="fm-post fm-mem">“三点十七”的账号已设为纪念账号。</div>
+    <div class="fm-rep">最后一帖（上个月）：最近忙，回头聊。</div>
+    <div class="fm-line"></div>
+    <div class="fm-rep"><i>橘子汽水</i>他帮我找过绝版书，没收钱。</div>
+    <div class="fm-rep"><i>雨停之前</i>他寄给我的书里夹过小票画。</div>
+    <div class="fm-rep"><i>山茶不晚</i>他说话真短啊，句号真多。</div>
+    <div class="fm-rep"><i>云上的信</i>他叫什么？多大？怎么了？</div>
+    <div class="fm-me">版主：走了。</div></div>`;
+  if(kind==="p_forum_market")return `<div class="forum">
+    <div class="fm-h">拾页论坛 <span>写作版</span></div>
+    <div class="fm-u">三点十七 <span class="fm-sign">更早的一帖</span></div>
+    <div class="fm-post">旧书市集收摊的时候，卖旧地图的老头在数零钱。数了三遍。我站旁边看，他抬头说“小伙子，买不买”。我说买。他笑了。</div>
+    <div class="fm-rep"><i>野渡</i>好 &nbsp;·&nbsp; <i>大橘</i>老头可爱 &nbsp;·&nbsp; <b>荐</b></div></div>`;
+  if(kind==="p_forum_cats")return `<div class="forum">
+    <div class="fm-h">拾页论坛 <span>画画版</span></div>
+    <div class="fm-u">三点十七 <span class="fm-sign">签名：别麻烦人</span></div>
+    <div class="fm-art">▓▓ 便利店后巷 · 两个猫碗 · 一大一小 ▓▓</div>
+    <div class="fm-rep"><i>七七</i>两只？</div>
+    <div class="fm-me">三点十七：一大一小。</div>
+    <div class="fm-rep"><i>苏晚</i>叫什么？</div>
+    <div class="fm-me">三点十七：老陈。小票。</div>
+    <div class="fm-rep"><i>山茶不晚</i>你养的？</div>
+    <div class="fm-me">三点十七：捡的。</div></div>`;
+  return `<div class="envelope"><div class="env-top">给小满</div>
+    <div class="env-paper">别告诉你妈，<br>也别告诉小雨。<br>哥最近忙。<br><br>—— 里面有 500 块</div></div>`;
+}
+
+/* ---------- 旧手机 ---------- */
+function renderPhone(){
+  setStatusLight(true);
+  if(!state.asked["xiaoyu:X9"]){toast("旧手机还没出现");renderPhotos();return;}
+  if(!state.phoneUnlocked){
+    screen.innerHTML=`<div class="view ending" style="background:#070809">
+      <div class="topbar" style="background:#11131c;color:#e9eaf0;border-bottom:none">
+        <div class="back" data-act="app:photos">‹</div><div class="title" style="color:#e9eaf0">旧手机</div></div>
+      <div style="padding:40px 22px;color:#cfd2dc">
+        <p style="text-align:center;font-size:14px">屏幕碎了一角。开机要密码。</p>
+        <p style="text-align:center;color:#9aa0ad;font-size:12px;margin-top:20px">提示：“他最常出现的时间。”</p>
+        <div class="keypad"><input id="phonekey" placeholder="4位数字" inputmode="numeric" maxlength="4">
+        <button data-act="phoneunlock">解开</button><div id="phonemsg" class="keymsg"></div></div>
+      </div></div>`;
+    return;
+  }
+  const drafts=`<div class="phone-sec"><div class="ps-h">草稿箱（1条未发送）</div>
+    <div class="ps-b">慢一格，明天我要去医院做术前检查。其实我一直没告诉你，我心脏有点问题。别担心，是好事。等好了，我想去看雪。你要不要一起？
+    <div class="deleted">${linkify("算了，你肯定嫌远。")}</div></div></div>`;
+  const memo=`<div class="phone-sec"><div class="ps-h">备忘录</div>
+    <div class="ps-b">9月2日：小票的猫粮快没了。<br>9月3日：夜班后去拿报告。别怕。<br>
+    9月5日：如果住院，小票给刘姐还是给小雨？小雨家不让。<br>
+    9月8日：手术费还差三万二。再顶两个月夜班。<br>
+    9月12日：术前检查。别告诉任何人。<br>
+    9月16日：明天告诉她。是好事。<br>
+    <div class="deleted">9月16日：${linkify("如果手术失败，小票给谁？算了，别想。")}</div></div></div>`;
+  const alarm=`<div class="phone-sec"><div class="ps-h">闹钟列表</div>
+    <div class="ps-b">3:17 给老陈喂药<br>3:20 给小票喂药<br>
+    <span style="color:#9aa0ad">（没有给自己设吃药的闹钟）</span></div></div>`;
+  screen.innerHTML=`<div class="view ending" style="background:#070809">
+    <div class="topbar" style="background:#11131c;color:#e9eaf0;border-bottom:none">
+      <div class="back" data-act="app:photos">‹</div><div class="title" style="color:#e9eaf0">旧手机 · 已解锁</div></div>
+    <div class="scroll" style="padding:16px;color:#dfe2ea">${drafts}${memo}${alarm}
+      <p style="color:#8a8f9a;font-size:12px;margin:14px 2px 0">解开的草稿、备忘录和闹钟里，划线的词点一下就能记下。记下的词会出现在纪念文草稿的填空里。</p>
+      <button class="again" data-act="open:puzzle:p5" style="margin-top:10px">把最后一段写进纪念文</button>
+    </div></div>`;
+}
+function tryPhoneUnlock(){
+  const v=(document.getElementById("phonekey")?.value||"").trim();
+  if(v===PHONE_KEY){state.phoneUnlocked=true;saveGame();toast("开了");renderPhone();}
+  else{const m=document.getElementById("phonemsg");if(m)m.textContent="不对。他最常出现的时间是几点？";}
+}
+
+
+/* ---------- 浏览器 / 检索 ---------- */
+function webVisible(w){
+  return !(w.need==="funeral"&&state.sub<1);
+}
+function webMatches(w,q){
+  const low=String(q||"").trim().toLowerCase();
+  if(!low)return false;
+  const has=s=>String(s||"").toLowerCase().includes(low);
+  return w.kw.some(k=>has(k)||low.includes(k.toLowerCase()))||has(w.title)||has(w.snippet);
+}
+function renderSearch(){
+  setStatusLight(false);
+  screen.innerHTML=`<div class="view"><div class="topbar"><div class="back" data-act="home">‹</div>
+    <div class="title">浏览器</div></div><div class="scroll">
+    <div class="semp">输入你记得的话、昵称、帖子名。比如先搜搜看：<b>屿声</b>，或者 <b>三点十七</b>。</div>
+    <div class="searchbar"><input id="sq" placeholder="搜索只言片语" autocomplete="off"><button data-act="search:go">搜</button></div>
+    <div id="res"></div></div></div>`;
+  setTimeout(()=>{const s=document.getElementById("sq");if(s)s.focus();},50);
+}
+function runSearch(){
+  const q=(document.getElementById("sq")?.value||"").trim();
+  const box=document.getElementById("res");if(!box)return;
+  if(!q){box.innerHTML="";return;}
+  const hits=WEB.filter(w=>webVisible(w)&&webMatches(w,q));
+  if(!hits.length){box.innerHTML=`<div class="semp">没有找到含“${esc(q)}”的痕迹。</div>`;return;}
+  box.innerHTML=hits.map(w=>`<div class="webcard" data-act="kw:${w.kw[0]}">
+    <div class="wurl">${w.url}</div><div class="wt">${w.title}</div>
+    <div class="ws">${linkify(w.snippet)}</div></div>`).join("");
+}
+function runKeywordSearch(kw){
+  route("app:search");
+  setTimeout(()=>{const s=document.getElementById("sq");if(s){s.value=kw;runSearch();}},30);
+}
+function recordKeyword(kw){
+  if(!kw)return;
+  if(!state.recorded.includes(kw)){
+    state.recorded.push(kw);
+    toast("已记下「"+kw+"」· 可在备忘录里用");
+  }else{
+    toast("「"+kw+"」已经记下了");
+  }
+  document.querySelectorAll('[data-act="kw:'+kw+'"]').forEach(el=>el.classList.add("rec"));
+  saveGame();
+  if(state._clue&&state._clue.word===kw)showClueBar();   /* 线索词记下了，返回条提示可以回了 */
+}
+
+/* ---------- 推理合成 ---------- */
+/* 该段当前可推理的词：线索词已记录、目标词尚未记录 */
+function synthReady(pid){
+  return SYNTH_RECIPES.filter(r=>r.pid===pid
+    && state.recorded.includes(r.needClue)
+    && !state.recorded.includes(r.target));
+}
+/* 目标词是否只能靠推理得到（在配方里作为 target） */
+function isSynthTarget(pid,w){
+  return SYNTH_RECIPES.some(r=>r.pid===pid&&r.target===w);
+}
+function renderSynth(pid,target){
+  const r=SYNTH_RECIPES.find(x=>x.pid===pid&&x.target===target);
+  if(!r)return;
+  setStatusLight(false);
+  const opts=r.options.map(o=>`<button class="synthopt" data-act="synthans:${pid}:${target}:${esc(o)}">${esc(o)}</button>`).join("");
+  screen.innerHTML=`<div class="view"><div class="topbar"><div class="back" data-act="synthback:${pid}">‹</div>
+    <div class="title">推理</div></div><div class="scroll">
+    <div class="synthcard">
+      <div class="synthbadge">串起线索</div>
+      <div class="synthintro">${esc(r.intro)}</div>
+      <div class="synthq">${esc(r.question)}</div>
+      <div class="synthopts">${opts}</div>
+      <div class="synthfb" id="synthfb"></div>
+      <div class="synthhint">答对后，这个词就能用来填空了</div>
+    </div></div></div>`;
+}
+function synthAnswer(pid,target,text){
+  const r=SYNTH_RECIPES.find(x=>x.pid===pid&&x.target===target);
+  if(!r)return;
+  const fb=document.getElementById("synthfb");
+  if(text===r.answerText){
+    document.querySelectorAll(".synthopt").forEach(b=>{
+      if(b.textContent===text)b.classList.add("right");else b.setAttribute("disabled","");
+    });
+    if(fb){fb.textContent=r.ok;fb.className="synthfb ok";}
+    if(!state.recorded.includes(r.target))state.recorded.push(r.target);
+    saveGame();
+    setTimeout(()=>backToPuzzle(pid),1500);
+  }else{
+    const btn=Array.from(document.querySelectorAll(".synthopt")).find(b=>b.textContent===text);
+    if(btn)btn.classList.add("wrong");
+    if(fb){fb.textContent=r.wrong;fb.className="synthfb no";}
+  }
+}
+function backToPuzzle(pid){
+  let tmp;
+  try{tmp=JSON.parse(localStorage.getItem("pz_tmp")||"{}");}catch(e){tmp={};}
+  if(!tmp||tmp.pid!==pid||!Array.isArray(tmp.filled))tmp={pid,filled:[]};
+  drawPuzzle(pid,tmp.filled);
+}
+function recordedOptionsFor(pid){
+  const p=PUZZLES.find(x=>x.id===pid);
+  if(!p||!state.recorded.length)return [];
+  return p.options.filter(o=>state.recorded.includes(o.w));
+}
+/* 当前阶段「所有可以记录的词」：在当前可见内容里会被划线（linkify）的 KEYWORDS。
+   判定口径与 linkify 完全一致（长词优先、同位置只取一个），保证"能看到的划线词"就是"能记录的词"。 */
+function stageRecordableWords(){
+  const texts=[];
+  for(const [k,c] of Object.entries(CHATS)){
+    if(!chatVisible(k,c))continue;
+    if(c.sign)texts.push(c.sign);
+    const isGroup=!!c.members;
+    (c.msgs||[]).forEach(m=>{
+      if(!msgVisible(m)||m.r==="sys")return;
+      if(isGroup&&m.r==="them"&&m.name)texts.push(m.name);
+      if(m.x)texts.push(m.x);
+    });
+    (c.asks||[]).forEach(a=>{
+      if(state.asked[k+":"+a.id]||askAvailable(k,a))
+        (a.replies||[]).forEach(r=>{if(r.x)texts.push(r.x);});
+    });
+  }
+  (PHOTOS||[]).forEach(ph=>{if(photoVisible(ph)&&ph.cap)texts.push(ph.cap);});
+  if(appOn("search"))(WEB||[]).forEach(w=>{
+    if(!webVisible(w))return;
+    if(w.snippet)texts.push(w.snippet);
+  });
+  if(state.phoneUnlocked)texts.push("算了，你肯定嫌远。","如果手术失败，小票给谁？算了，别想。");
+  if(state.memorialShown)(MEMORIAL||[]).forEach(x=>texts.push(typeof x==="string"?x:(x&&x.x)||""));
+  if(state.afterwordShown)(AFTERWORD||[]).forEach(x=>texts.push(typeof x==="string"?x:(x&&x.x)||""));
+  const found=new Set();
+  texts.forEach(t=>keywordsIn(t).forEach(w=>found.add(w)));
+  return KEYWORDS.filter(w=>found.has(w));
+}
+/* 本段正确答案所需、但玩家还没记录的词 —— 供“找线索”用 */
+/* 缺词列表：严格按题目空位顺序（第 1 空、第 2 空……）排列。
+   同一个词占多个空位时（如第五段两处「慢一格」）合并成一张卡，slots 记录全部空位号。 */
+function missingAnswerWords(pid){
+  const p=PUZZLES.find(x=>x.id===pid);
+  if(!p)return [];
+  const map={},order=[];
+  p.answer.forEach((id,i)=>{
+    const o=p.options.find(x=>x.id===id);
+    if(!o||state.recorded.includes(o.w))return;
+    if(!map[o.w]){map[o.w]={w:o.w,label:o.x,slots:[]};order.push(o.w);}
+    map[o.w].slots.push(i+1);
+  });
+  return order.map(w=>map[w]);
+}
+
+/* ---------- 分级提示 ---------- */
+function hintKey(pid,w){return pid+":"+w;}
+function hintLevelOf(pid,w){return state.hintLevel[hintKey(pid,w)]||0;}
+function hintLinesFor(w){
+  return (HINTS&&HINTS[w])||["再往回翻翻，这个词出现过。","留意聊天、相册和论坛里反复提到的东西。"];
+}
+/* 提示面板：两个并排的带锁方块。点第 1 个 → 显示「去哪里找」；点第 2 个 → 给跳转 */
+function renderHints(pid){
+  setStatusLight(false);
+  const missing=missingAnswerWords(pid);
+  const cards=missing.map(m=>{
+    const lines=hintLinesFor(m.w);
+    const lv=hintLevelOf(pid,m.w);
+    const act=`${pid}:${esc(m.w)}`;
+    /* 方块 1：去哪里找 */
+    const sq1=lv>=1
+      ? `<div class="hintsq on"><div class="sqt">${esc(lines[0]||"")}</div>${lines[1]?`<div class="sqsub">${esc(lines[1])}</div>`:""}</div>`
+      : `<div class="hintsq" data-act="hintask:${act}:1"><div class="lockico">🔒</div><div class="lockno">提示一</div></div>`;
+    /* 方块 2：跳转 */
+    let sq2;
+    if(lv>=2){
+      const recipe=SYNTH_RECIPES.find(r=>r.pid===pid&&r.target===m.w);
+      let goText="带我去找 →";
+      if(recipe && !state.recorded.includes(recipe.needClue))goText="先去记线索「"+recipe.needClue+"」→";
+      else if(recipe)goText="去推理出这个词 →";
+      sq2=`<div class="hintsq on" data-act="hintgo:${act}"><div class="sqgo">${esc(goText)}</div></div>`;
+    }else{
+      sq2=`<div class="hintsq" data-act="hintask:${act}:2"><div class="lockico">🔒</div><div class="lockno">提示二</div></div>`;
+    }
+    const slots=(m.slots||[]).map(n=>"第"+n+"空").join("、");
+    return `<div class="hintcard"><div class="hintword"><span class="hintslot">${esc(slots)}</span>${esc(m.label||m.w)}</div>
+      <div class="hintsqs">${sq1}${sq2}</div></div>`;
+  }).join("");
+  screen.innerHTML=`<div class="view"><div class="topbar"><div class="back" data-act="hintback:${pid}">‹</div>
+    <div class="title">提示</div></div><div class="scroll">
+    <div class="hintbox">${cards}</div></div></div>`;
+}
+/* 确认弹窗：确定要看提示吗 */
+function confirmDlg(msg,onOk){
+  const mask=document.createElement("div");
+  mask.className="dlgmask";
+  mask.innerHTML=`<div class="dlg"><div class="dlgmsg">${esc(msg)}</div>
+    <div class="dlgbtns"><div class="dlgbtn" data-dlg="cancel">取消</div><div class="dlgbtn ok" data-dlg="ok">确定</div></div></div>`;
+  const close=()=>mask.remove();
+  mask.addEventListener("click",e=>{
+    const t=e.target.closest("[data-dlg]");
+    if(t){
+      const ok=t.dataset.dlg==="ok";
+      close();
+      if(ok&&onOk)onOk();
+      return;
+    }
+    if(e.target===mask)close();
+  });
+  document.body.appendChild(mask);
+}
+function askHint(pid,w,n){
+  const lv=hintLevelOf(pid,w);
+  if(lv>=n){renderHints(pid);return;}
+  const msg=n===1?"确定要看提示吗？":"确定要看提示吗？看了会直接带你过去。";
+  confirmDlg(msg,()=>unlockHint(pid,w,n));
+}
+/* 点小方块：直接解锁到该级（点第 2 个会连第 1 级一起解开） */
+function unlockHint(pid,w,n){
+  const k=hintKey(pid,w);
+  const lv=state.hintLevel[k]||0;
+  const target=(n===undefined||isNaN(n))?Math.min(lv+1,2):Math.max(lv,Math.min(n,2));
+  if(target!==lv){state.hintLevel[k]=target;saveGame();}
+  renderHints(pid);
+}
+function hintGo(pid,w){
+  const recipe=SYNTH_RECIPES.find(r=>r.pid===pid&&r.target===w);
+  if(recipe){
+    if(!state.recorded.includes(recipe.needClue)){gotoClue(pid,recipe.needClue);return;}
+    renderSynth(pid,w);return;
+  }
+  gotoClue(pid,w);
+}
+
+/* ---------- 打字机 ---------- */
+function typeEssay(host,html,speed,ondone){
+  const tmp=document.createElement("div");tmp.innerHTML=html;
+  const blocks=Array.from(tmp.childNodes);
+  host.innerHTML="";
+  let bi=0;
+  const caret=document.createElement("span");caret.className="etype-caret";caret.textContent="▍";
+  const finish=()=>{host.innerHTML=html;caret.remove();if(ondone)ondone();};
+  const skip=()=>{if(typeTimer){clearTimeout(typeTimer);typeTimer=null;}host.removeEventListener("click",skip);finish();};
+  host.addEventListener("click",skip);
+  function nextBlock(){
+    if(bi>=blocks.length){skip();return;}
+    const node=blocks[bi++];
+    if(node.nodeType!==1||node.tagName!=="P"){host.appendChild(node.cloneNode(true));nextBlock();return;}
+    const p=document.createElement("p");host.appendChild(p);
+    const text=node.textContent||"";let i=0;
+    function step(){
+      if(i>=text.length){p.textContent=text;p.appendChild(caret);nextBlock();return;}
+      i++;p.textContent=text.slice(0,i);p.appendChild(caret);
+      typeTimer=setTimeout(step,speed);
+    }
+    step();
+  }
+  nextBlock();
+}
+
+/* ---------- 葬礼 / 纪念文 / 后记 ---------- */
+function renderFuneral(){
+  setStatusLight(true);
+  const cards=[
+    {t:"临水镇旧礼堂",c:"白事办得简单。旧礼堂，白菊花，墙上挂着他的照片——瘦，眉毛很浓，嘴角像笑到一半停住了。来的人有家人，有便利店的老主顾，也有「纸页漂流」群里赶来的几个人。彼此大多只知网名，却都到了。"},
+    {t:"小雨",c:"他妹妹一直捏着手机壳边角，捏得发白。她说：“我哥手机里最近联系最多的人是你。他提过你。”"},
+    {t:"你",c:"你站在最后，把花放下。手机相册里，你留下了这几张。"}
+  ].map(p=>`<div class="fcard"><div class="fimg" style="background:linear-gradient(135deg,#5a6472,#9aa3b2)"></div>
+    <div class="ft">${p.t}</div><div class="fc">${p.c}</div></div>`).join("");
+  screen.innerHTML=`<div class="view ending" style="background:linear-gradient(180deg,#0e1118,#070809);padding:0">
+    <div class="topbar" style="background:#11131c;color:#e9eaf0;border-bottom:none">
+      <div class="back" data-act="home">‹</div><div class="title" style="color:#e9eaf0">葬礼 · 临水镇旧礼堂</div></div>
+    <div class="scroll" style="padding:14px">
+      <p style="color:#cfd2dc;font-size:14px;line-height:1.9;margin:6px 4px 14px">你站在葬礼现场，安静送别这个只在网上熟络、却从没见过面的朋友。</p>
+      ${cards}
+      <button class="again" data-act="app:notes" style="margin:18px 0 8px">回备忘录 · 开始写第一段</button>
+    </div></div>`;
+}
+
+function renderMemorial(){
+  setStatusLight(true);
+  if(!state.memorialShown)state.memorialShown=true;
+  const body=MEMORIAL.map(x=>`<p>${linkify(x)}</p>`).join("");
+  screen.innerHTML=`<div class="view ending" style="background:linear-gradient(180deg,#0e1118,#070809)">
+    <h2>${MEMORIAL_TITLE}</h2>
+    <p style="color:#9aa0b0;font-size:12px;letter-spacing:1px;margin-top:-2px">给屿声 · 写在他走后的第一个冬天</p>
+    <div class="essay-body" id="essayhost" style="color:#dfe2ea"></div>
+    <div class="sig" id="memsig" style="color:#cfd2dc;opacity:0">—— 写给你，也写给那些只在只言片语里认识你的人</div>
+    <button class="again" id="memnext" data-act="afterword" style="opacity:0;pointer-events:none">继续 · 后记</button>
+  </div>`;
+  const host=document.getElementById("essayhost");
+  typeEssay(host,body,18,()=>{
+    const sig=document.getElementById("memsig"),btn=document.getElementById("memnext");
+    if(sig)sig.style.opacity=1;
+    if(btn){btn.style.opacity=1;btn.style.pointerEvents="auto";}
+  });
+}
+
+function renderAfterword(){
+  setStatusLight(true);
+  state.afterwordShown=true;saveGame();
+  const body=AFTERWORD.map(x=>`<p>${linkify(x)}</p>`).join("");
+  screen.innerHTML=`<div class="view ending" style="background:linear-gradient(180deg,#0e1118,#070809)">
+    <h2>${AFTERWORD_TITLE}</h2>
+    <p style="color:#9aa0b0;font-size:12px;letter-spacing:1px;margin-top:-2px">后记</p>
+    <div class="essay-body" id="essayhost" style="color:#dfe2ea"></div>
+    <div class="sig" id="awsig" style="color:#cfd2dc;opacity:0">—— 第一次见面，在雪地。你画对了。</div>
+    <button class="again" id="awnext" data-act="home" style="opacity:0;pointer-events:none">回到手机</button>
+  </div>`;
+  const host=document.getElementById("essayhost");
+  typeEssay(host,body,20,()=>{
+    const sig=document.getElementById("awsig"),btn=document.getElementById("awnext");
+    if(sig)sig.style.opacity=1;
+    if(btn){btn.style.opacity=1;btn.style.pointerEvents="auto";}
+  });
+}
+
+/* ---------- 路由 ---------- */
+function route(act){
+  if(!state.introSeen&&act!=="intro:start"){renderIntro();return;}
+  if(!state.unlocked&&act!=="unlockphone"&&act!=="intro:start"){renderLock();return;}
+  const [a,...rest]=act.split(":");
+  /* 离开找线索的上下文（回首页/进备忘录/进填空/推理等）时，收起浮动返回条 */
+  const leaveClue = a==="home"||a==="app"||a==="hints"||a==="hintback"||a==="synth"
+    ||a==="synthback"||a==="funeral"||a==="tofuneral"||a==="memorial"||a==="afterword"
+    ||a==="phone"||a==="phoneunlock"||a==="reset"||a==="intro"||a==="unlockphone"
+    ||(a==="open"&&rest[0]==="puzzle");
+  if(leaveClue){clearClueBar();state._clue=null;}
+  switch(a){
+    case "intro":state.introSeen=true;saveGame();renderLock();break;
+    case "unlockphone":state.unlocked=true;state.started=true;saveGame();route(state.lastAct||"home");break;
+    case "home":renderHome();break;
+    case "app":
+      if(rest[0]==="chat")renderChatList();
+      else if(rest[0]==="notes")renderNotes();
+      else if(rest[0]==="photos")renderPhotos();
+      else if(rest[0]==="search")renderSearch();
+      break;
+    case "open":
+      if(rest[0]==="chat")renderChat(rest[1]);
+      else if(rest[0]==="photo")renderPhoto(rest[1]);
+      else if(rest[0]==="puzzle")renderPuzzle(rest[1]);
+      else if(rest[0]==="phone")renderPhone();
+      break;
+    case "ask":sendAsk(rest[0],rest[1]);break;
+    case "review":reviewAsk(rest[0],rest[1]);break;
+    case "fill":fillSlot(rest[0],rest[1]);break;
+    case "unfill":unfillSlot(parseInt(rest[0],10));break;
+    case "clue":gotoClue(rest[0],rest.slice(1).join(":"));break;
+    case "hints":renderHints(rest[0]);break;
+    case "hintmore":unlockHint(rest[0],rest.slice(1).join(":"));break;
+    case "hintlv":unlockHint(rest[0],rest.slice(1,-1).join(":"),parseInt(rest[rest.length-1],10)||1);break;
+    case "hintask":askHint(rest[0],rest.slice(1,-1).join(":"),parseInt(rest[rest.length-1],10)||1);break;
+    case "hintgo":hintGo(rest[0],rest.slice(1).join(":"));break;
+    case "hintback":clearClueBar();state._clue=null;backToPuzzle(rest[0]);break;
+    case "clueback":clearClueBar();state._clue=null;backToPuzzle(rest[0]);break;
+    case "synth":renderSynth(rest[0],rest[1]);break;
+    case "synthans":synthAnswer(rest[0],rest[1],rest.slice(2).join(":"));break;
+    case "synthback":backToPuzzle(rest[0]);break;
+    case "check":checkPuzzle(rest[0]);break;
+    case "chattab":state.chattab=rest[0]||"msgs";renderChatList();break;
+    case "kw":recordKeyword(rest.join(":"));break;
+    case "toggleasks":toggleAsks();break;
+    case "search":if(rest[0]==="go")runSearch();break;
+    case "phone":renderPhone();break;
+    case "phoneunlock":tryPhoneUnlock();break;
+    case "funeral":
+      if(!state.puzzles.p1){toast(FUNERAL_LOCKED_TIP);return;}
+      if(!state.funeralAttended){route("tofuneral");return;}
+      renderFuneral();break;
+    case "tofuneral":
+      if(!state.puzzles.p1){toast(FUNERAL_LOCKED_TIP);return;}
+      if(!state.funeralAttended){
+        state.funeralAttended=true;
+        state.stage=3;
+        state.sub=Math.max(state.sub,1);
+      }
+      saveGame();renderFuneral();break;
+    case "memorial":renderMemorial();break;
+    case "afterword":renderAfterword();break;
+    case "reset":resetGame();break;
+  }
+  /* 自动记录当前所在界面，供下次续玩恢复（只记页面级路由，不记点击/输入类操作） */
+  if(a==="home" || a==="app" || a==="open" || a==="funeral" || a==="memorial"
+     || a==="afterword" || a==="phone" || a==="tofuneral"){
+    state.lastAct=act;
+  }
+  saveGame();
+}
+
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-act]");if(!el)return;
+  if(el.dataset.act)route(el.dataset.act);
+});
+document.addEventListener("keydown",e=>{
+  if(document.activeElement&&document.activeElement.id==="sq"&&e.key==="Enter")runSearch();
+  if(document.activeElement&&document.activeElement.id==="phonekey"&&e.key==="Enter")tryPhoneUnlock();
+});
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="chatq")filterChat(e.target.value);});
+
+function resetGame(){
+  clearSave();
+  Object.assign(state,{started:false,unlocked:false,introSeen:false,stage:1,sub:0,asked:{},seen:{},newGroup:false,
+    funeralAttended:false,
+    funeralRead:false,puzzles:{},xiaoyuAdded:false,phoneUnlocked:false,memorialShown:false,
+    afterwordShown:false,chattab:"msgs",asksCollapsed:true,recorded:[],chatLog:{},lastAct:"home"});
+  try{ localStorage.removeItem("pz_tmp"); }catch(e){}
+  renderIntro();
+}
+
+/* ---------- 启动 ---------- */
+loadGame();
+if(typeTimer)clearTimeout(typeTimer);
+/* 每次打开都先显示开场（游戏名 + AI 声明）；点开始后回锁屏，解锁后续玩到上次退出的界面 */
+renderIntro();
+</script>
+</body>
+</html>
